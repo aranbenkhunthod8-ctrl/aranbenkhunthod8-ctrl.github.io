@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Vision AI Conveyor - Portfolio</title>
+    <title>Synapse Electric Calculator - Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -22,43 +22,66 @@
 
     <!-- ส่วนหัวโปรเจกต์ -->
     <header class="max-w-4xl mx-auto px-6 py-6">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Smart Vision AI Conveyor</h1>
-        <div class="flex flex-wrap gap-2 mb-6">
-            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Raspberry Pi 4</span>
-            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Camera Module</span>
-            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Python</span>
-            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">สิงหาคม 2026</span>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Synapse Electric Calculator</h1>
+            <!-- ปุ่มกดเปิดใช้งานโปรแกรมจริง -->
+            <a href="synapse-calc.html" target="_blank" class="inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-xl shadow-sm transition-colors">
+                <i class="fas fa-calculator"></i> ทดลองใช้งานโปรแกรมจริง
+            </a>
         </div>
+
+        <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">HTML5 / JavaScript</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Tailwind CSS</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">มาตรฐาน วสท. 2564</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Electrical Design</span>
+            <span class="px-3 py-1 bg-gray-200 text-gray-700 text-sm rounded-full">พฤศจิกายน 2026</span>
+        </div>
+
         <!-- รูปภาพหน้าปกโปรเจกต์ -->
-        <img src="images/cover1.jpg" alt="Project Cover" class="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-md">
+        <img src="images/cover1.jpg" alt="Synapse Electric Web App" class="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-md border border-gray-200">
     </header>
 
     <!-- รายละเอียดและเนื้อหา -->
     <main class="max-w-4xl mx-auto px-6 py-8">
         <h2 class="text-2xl font-bold mb-4 text-gray-900">รายละเอียดโครงการ</h2>
         <p class="text-gray-600 mb-6 leading-relaxed">
-            โปรเจกต์พัฒนาระบบสายพานตรวจสอบชิ้นงานอัตโนมัติ โดยใช้ <strong>Raspberry Pi 4</strong> ร่วมกับ Camera Module และ Photoelectric Sensor เพื่อตรวจจับชิ้นงานที่วิ่งผ่านสายพาน หากระบบ Vision ตรวจพบชิ้นงานที่ไม่ได้มาตรฐาน จะสั่งการ Pneumatic Rejector ให้คัดแยกชิ้นงานออกทันที
+            เว็บแอปพลิเคชันช่วยคำนวณและออกแบบระบบไฟฟ้าตาม <strong>มาตรฐานการติดตั้งทางไฟฟ้าสำหรับประเทศไทย (วสท. 2564)</strong> พัฒนาขึ้นเพื่อให้วิศวกรและช่างไฟฟ้าสามารถคำนวณขนาดอุปกรณ์หน้างานได้อย่างรวดเร็ว แม่นยำ และทำงานแบบ Offline ได้ทันทีผ่านเบราว์เซอร์ทั้งบนคอมพิวเตอร์และมือถือ
         </p>
 
-        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">ผลลัพธ์และการทำงาน</h2>
+        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">ฟังก์ชันการคำนวณหลัก (7 โมดูล)</h2>
         <ul class="list-disc pl-6 text-gray-600 mb-8 leading-relaxed space-y-2">
-            <li>สามารถตรวจจับและคัดแยกชิ้นงานได้อย่างแม่นยำตามเงื่อนไขที่กำหนด</li>
-            <li>พัฒนาระบบ Web Dashboard แบบ Local Network สำหรับแสดงผลข้อมูลและสถานะของสายพานแบบเรียลไทม์</li>
-            <li>บูรณาการฮาร์ดแวร์เซนเซอร์และการควบคุมนิวเมติกส์เข้ากับซอฟต์แวร์ประมวลผลภาพได้อย่างสมบูรณ์</li>
+            <li><strong>วงจรมอเตอร์ (Motor Circuit):</strong> คำนวณ FLA, พิกัดเบรกเกอร์ตามวิธีสตาร์ท (DOL, Star-Delta, Soft Starter, VFD), โอเวอร์โหลดรีเลย์, สายไฟ 125% และสายดิน (ตาราง 4-1)</li>
+            <li><strong>วงจรย่อยครบวงจร (Branch Circuit):</strong> รองรับโหลดทั่วไป แอร์ Inverter/Non-Inverter, เครื่องทำน้ำอุ่น, EV Charger พร้อมคำนวณขนาดท่อร้อยสายและราง Wireway</li>
+            <li><strong>ขนาดสายไฟและช่องเดินสาย (Cable & Raceway):</strong> รองรับครบทั้ง 7 กลุ่มการติดตั้ง พร้อมตัวคูณปรับแก้อุณหภูมิ (Ca) และการเดินสายรวมกลุ่ม (Cg)</li>
+            <li><strong>หม้อแปลงและตู้ MDB:</strong> คำนวณกระแสแรงต่ำ, เมนเบรกเกอร์ (MCCB/ACB) และสายต่อหลักดิน (GEC)</li>
+            <li><strong>ปรับปรุงค่า Power Factor:</strong> คำนวณขนาด Capacitor Bank (kVAR), กระแสคาปาซิเตอร์, พิกัดเบรกเกอร์/สายไฟ 135% และแนะนำการจัด Step</li>
+            <li><strong>แรงดันตก (Voltage Drop):</strong> คำนวณแบบแม่นยำด้วยค่าความต้านทาน AC (R) และรีแอกแตนซ์ (X) ที่ 50Hz พร้อมระบบแนะนำขนาดสายอัตโนมัติเมื่อเกิน 3%</li>
+            <li><strong>กระแสลัดวงจร (Short Circuit):</strong> ประเมินค่า Isc (kA) ที่ขั้วหม้อแปลง เพื่อเลือกพิกัดทนกระแสลัดวงจร (IC) ของเบรกเกอร์</li>
         </ul>
 
+        <!-- จุดเด่นและการประยุกต์ใช้ -->
+        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">จุดเด่นด้านการใช้งานจริง (Engineering UX)</h2>
+        <div class="bg-blue-50 p-5 rounded-xl border-l-4 border-blue-500 mb-10 shadow-sm space-y-2">
+            <p class="text-blue-900 leading-relaxed font-medium">
+                • <strong>Quick Pass ข้ามแท็บ:</strong> ส่งค่ากระแสและขนาดสายจากหน้ามอเตอร์ วงจรย่อย หรือหม้อแปลง ไปเช็กแรงดันตกและกระแสลัดวงจรต่อได้ในคลิกเดียว
+            </p>
+            <p class="text-blue-900 leading-relaxed font-medium">
+                • <strong>พร้อมส่งงานหน้างานทันที:</strong> มีปุ่มคัดลอกสรุปผลเป็นข้อความสำหรับส่งเข้ากลุ่ม LINE และระบบจัดหน้าเอกสารสำหรับสั่งพิมพ์หรือบันทึกเป็น PDF
+            </p>
+        </div>
+
         <!-- แกลลอรี่รูปภาพเพิ่มเติม -->
-        <h2 class="text-2xl font-bold mb-6 border-b pb-2 text-gray-900">ภาพประกอบผลงานเพิ่มเติม</h2>
+        <h2 class="text-2xl font-bold mb-6 border-b pb-2 text-gray-900">ตัวอย่างหน้าจอการทำงาน</h2>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            <!-- รูปภาพแกลลอรี่ (ต้องมีไฟล์รูป pic1-1.jpg และ pic1-2.jpg ในโฟลเดอร์ images) -->
-            <img src="images/pic1-1.jpg" alt="Hardware Setup" class="w-full h-64 object-cover rounded-lg shadow hover:shadow-lg transition">
-            <img src="images/pic1-2.jpg" alt="Dashboard View" class="w-full h-64 object-cover rounded-lg shadow hover:shadow-lg transition">
+            <img src="images/pic1-1.jpg" alt="Motor & Cable Sizing" class="w-full h-64 object-cover rounded-lg shadow border border-gray-200 hover:shadow-lg transition">
+            <img src="images/pic1-2.jpg" alt="Voltage Drop & PDF Report" class="w-full h-64 object-cover rounded-lg shadow border border-gray-200 hover:shadow-lg transition">
         </div>
     </main>
 
     <!-- Footer -->
     <footer class="bg-white border-t mt-12 py-8 text-center text-gray-500">
-        <p>&copy; 2026 Aran. All rights reserved.</p>
+        <p>© 2026 Aran. All rights reserved.</p>
     </footer>
 
 </body>
