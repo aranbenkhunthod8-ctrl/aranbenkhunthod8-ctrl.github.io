@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Synapse Electric - โปรแกรมคำนวณออกแบบระบบไฟฟ้า (วสท. 2564)</title>
-    <!-- Tailwind CSS CDN -->
+    <title>Synapse Electric - โปรแกรมคำนวณออกแบบระบบไฟฟ้าตามมาตรฐาน วสท. 2564</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- FontAwesome CDN -->
+    <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <!-- Google Fonts: Inter & Sarabun -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -23,8 +23,7 @@
                             50: '#eff6ff', 100: '#dbeafe', 200: '#bfdbfe',
                             300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6',
                             600: '#2563eb', 700: '#1d4ed8', 800: '#1e40af', 900: '#1e3a8a',
-                        },
-                        slate: { 850: '#152033' }
+                        }
                     }
                 }
             }
@@ -38,7 +37,7 @@
             color: #0f172a;
         }
 
-        /* Hide scrollbar for horizontal tab bar on mobile */
+        /* Hide scrollbar on mobile horizontal tab bar */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -48,7 +47,7 @@
             scroll-behavior: smooth;
         }
 
-        /* Tab styling */
+        /* Tab buttons */
         .tab-btn {
             color: #64748b;
             border-bottom: 3px solid transparent;
@@ -64,20 +63,20 @@
             background-color: #eff6ff;
         }
 
-        /* Tab content animation */
+        /* Tab content panels */
         .tab-content {
             display: none;
         }
         .tab-content.active {
             display: block;
-            animation: fadeIn 0.25s ease-out;
+            animation: fadeIn 0.2s ease-out;
         }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(4px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Details / Summary clean accordion */
+        /* Clean details/summary accordion */
         details > summary {
             list-style: none;
         }
@@ -90,8 +89,6 @@
             body {
                 background-color: #ffffff !important;
                 color: #000000 !important;
-                padding: 0 !important;
-                margin: 0 !important;
             }
             .no-print {
                 display: none !important;
@@ -112,48 +109,45 @@
             details {
                 border: 1px solid #cbd5e1 !important;
             }
-            details[open] summary ~ * {
-                display: block !important;
-            }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- Toast Notification (No alert() used) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all no-print">
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium no-print">
         <i class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="toast-msg">ดำเนินการเรียบร้อย</span>
     </div>
 
-    <!-- Print-Only Official Report Header -->
+    <!-- Print-Only Header for PDF Export -->
     <div id="print-header" class="hidden print-only border-b-2 border-slate-900 pb-4 mb-6">
         <div class="flex justify-between items-end">
             <div>
                 <h1 class="text-2xl font-bold text-slate-900">Synapse Electric</h1>
-                <p class="text-sm font-semibold text-slate-700">รายงานผลการคำนวณวิศวกรรมไฟฟ้า (มาตรฐาน วสท. 2564)</p>
+                <p class="text-sm font-semibold text-slate-700">รายงานผลการคำนวณออกแบบระบบไฟฟ้า (มาตรฐาน วสท. 2564)</p>
             </div>
             <div class="text-right text-xs text-slate-600">
-                <p>วันที่พิมพ์: <span id="print-timestamp">-</span></p>
+                <p>วันที่พิมพ์รายงาน: <span id="print-timestamp">-</span></p>
                 <p>หมวดหมู่: <span id="print-tab-name" class="font-bold text-slate-900">-</span></p>
             </div>
         </div>
     </div>
 
-    <!-- Screen Header (Text-only, NO logo or icon) -->
+    <!-- Clean Text-Only Screen Header (No Logo/Icon) -->
     <header class="bg-white border-b border-slate-200 py-6 px-4 text-center no-print">
         <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Synapse <span class="text-brand-600">Electric</span>
+            Synapse <span class="text-blue-600">Electric</span>
         </h1>
         <p class="text-slate-500 font-medium mt-1.5 text-xs sm:text-sm">
             โปรแกรมคำนวณออกแบบระบบไฟฟ้าตามมาตรฐาน วสท. 2564
         </p>
     </header>
 
-    <!-- Main Container -->
-    <div class="max-w-5xl w-full mx-auto mt-4 sm:mt-6 px-2 sm:px-4 flex-1 pb-12 print-container">
+    <!-- Main Application Container -->
+    <div class="max-w-4xl w-full mx-auto mt-4 sm:mt-6 px-3 sm:px-4 flex-1 pb-12 print-container">
 
-        <!-- Mobile-Friendly 7-Tab Navigation Bar -->
+        <!-- 7-Tab Navigation Bar -->
         <nav class="bg-white rounded-t-2xl border border-slate-200 flex overflow-x-auto no-scrollbar shadow-sm no-print" aria-label="Tabs">
             <button onclick="switchTab('tab-motor')" id="btn-tab-motor" class="tab-btn active flex-shrink-0 px-4 py-3.5 text-sm font-semibold whitespace-nowrap">
                 1. มอเตอร์
@@ -182,7 +176,7 @@
         <main class="bg-white rounded-b-2xl shadow-sm border border-t-0 border-slate-200 p-4 sm:p-8 print-container">
 
             <!-- ===================================================================== -->
-            <!-- TAB 1: MOTOR -->
+            <!-- TAB 1: MOTOR CIRCUIT -->
             <!-- ===================================================================== -->
             <section id="tab-motor" class="tab-content active space-y-6">
                 <div class="border-b border-slate-200 pb-3">
@@ -195,97 +189,109 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ขนาดกำลังมอเตอร์</label>
                         <div class="flex">
-                            <input type="number" id="m-power" value="10" min="0.1" step="any" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                            <input type="number" id="m-power" value="7.5" min="0.1" step="any" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <select id="m-unit" onchange="calcMotor()" class="bg-slate-100 border border-l-0 border-slate-300 text-slate-800 font-bold rounded-r-xl px-3 py-2.5 outline-none">
+                                <option value="kW" selected>kW</option>
                                 <option value="HP">HP</option>
-                                <option value="kW">kW</option>
                             </select>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า</label>
-                        <select id="m-phase" onchange="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="3">3 เฟส 400V</option>
-                            <option value="1">1 เฟส 230V</option>
+                        <select id="m-phase" onchange="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="3_400" selected>3 เฟส 400V</option>
+                            <option value="3_380">3 เฟส 380V</option>
+                            <option value="1_230">1 เฟส 230V</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">วิธีการสตาร์ท (ตัวคูณเบรกเกอร์)</label>
-                        <select id="m-start" onchange="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="2.5">DOL (250% FLA)</option>
-                            <option value="2.0">Star-Delta (200% FLA)</option>
-                            <option value="1.75">Soft Starter (175% FLA)</option>
+                        <select id="m-start" onchange="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="2.5" selected>DOL (250% FLA)</option>
+                            <option value="1.75">Star-Delta (175% FLA)</option>
+                            <option value="1.75_soft">Soft Starter (175% FLA)</option>
                             <option value="1.5">VFD / Inverter (150% FLA)</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Power Factor (PF)</label>
-                        <input type="number" id="m-pf" value="0.85" min="0.5" max="1" step="0.01" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <input type="number" id="m-pf" value="0.85" min="0.5" max="1" step="0.01" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ประสิทธิภาพ (Efficiency)</label>
-                        <input type="number" id="m-eff" value="0.85" min="0.5" max="1" step="0.01" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <input type="number" id="m-eff" value="0.85" min="0.5" max="1" step="0.01" oninput="calcMotor()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcMotor()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณวงจรมอเตอร์
+                        </button>
                     </div>
                 </div>
 
                 <!-- Print Input Summary -->
                 <div id="m-print-inputs" class="hidden print-only bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700"></div>
 
-                <!-- Results -->
+                <!-- Output Results Panel -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                    <!-- Clean 2x2 Grid -->
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">กระแสโหลดเต็ม (FLA)</p>
-                            <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="m-res-fla">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1"><span id="m-res-fla">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
                         </div>
-                        <div class="bg-brand-600 p-3.5 rounded-xl border border-brand-700 shadow-sm text-white">
-                            <p class="text-xs text-brand-100 font-semibold">เบรกเกอร์แนะนำ (CB)</p>
-                            <p class="text-2xl font-extrabold mt-1"><span id="m-res-cb">0</span> <span class="text-xs font-semibold text-brand-200">AT</span></p>
+                        <div class="bg-blue-600 p-4 rounded-xl border border-blue-700 shadow-sm text-white">
+                            <p class="text-xs text-blue-100 font-semibold">เบรกเกอร์แนะนำ (CB)</p>
+                            <p class="text-2xl sm:text-3xl font-extrabold mt-1"><span id="m-res-cb">0</span> <span class="text-xs font-semibold text-blue-200">AT</span></p>
                         </div>
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">โอเวอร์โหลด (1.0–1.15x)</p>
-                            <p class="text-lg font-bold text-slate-900 mt-2"><span id="m-res-ol">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
+                            <p class="text-xl sm:text-2xl font-bold text-slate-900 mt-1.5"><span id="m-res-ol">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
                         </div>
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">สายไฟ THW (≥125%)</p>
-                            <p class="text-2xl font-extrabold text-brand-700 mt-1"><span id="m-res-cable">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
-                            <p class="text-[11px] text-slate-400">ต้องการ ≥ <span id="m-res-cmin">0</span> A</p>
-                        </div>
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm col-span-2 sm:col-span-1">
-                            <p class="text-xs text-slate-500 font-semibold">สายดิน EGC (ตาราง 4-1)</p>
-                            <p class="text-2xl font-extrabold text-emerald-600 mt-1"><span id="m-res-egc">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                            <p class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1"><span id="m-res-cable">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                            <p class="text-[11px] text-slate-500 mt-0.5">ต้องการ ≥ <span id="m-res-cmin">0</span> A (พิกัดสาย <span id="m-res-cmax" class="font-semibold text-slate-700">0</span> A)</p>
                         </div>
                     </div>
 
-                    <!-- Action Bar: Copy, Print, Quick Pass -->
+                    <!-- Full-Width Card 5: EGC -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm text-center">
+                        <p class="text-xs text-slate-500 font-semibold">สายดิน EGC (ตาราง 4-1)</p>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1"><span id="m-res-egc">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                    </div>
+
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('motor', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
                         </button>
-                        <button onclick="printReport('1. คำนวณวงจรมอเตอร์ (Motor)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+                        <button onclick="printReport('1. คำนวณวงจรมอเตอร์ (Motor Circuit)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-print"></i> พิมพ์รายงาน / PDF
                         </button>
                         <div class="flex-1"></div>
-                        <button onclick="quickPassMotorToCable()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                        <button onclick="quickPassMotorToCable()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-share"></i> ส่งกระแสไปแท็บสายไฟ
                         </button>
-                        <button onclick="quickPassMotorToVD()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                        <button onclick="quickPassMotorToVD()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-share"></i> ส่งกระแสไปแท็บแรงดันตก
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Full-Width Collapsible Reference Box (Clean text only, NO tables) -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (วงจรมอเตอร์)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (วงจรมอเตอร์)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
-                        <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
-                            <p>• <b>กระแสโหลดเต็มที่ (FLA):</b> 3 เฟส = P(W) / (√3 × 400 × PF × Eff), 1 เฟส = P(W) / (230 × PF × Eff) โดย 1 HP = 746 W</p>
-                            <p>• <b>พิกัดเบรกเกอร์ (วสท. บทที่ 6):</b> ชนิด Inverse Time สำหรับ DOL ไม่เกิน 250% ของ FLA เพื่อทนกระแสสตาร์ท (Inrush Current) กรณี Star-Delta/Soft Starter/VFD สามารถลดตัวคูณลงตามลักษณะการสตาร์ท</p>
-                            <p>• <b>ขนาดสายไฟวงจรย่อยมอเตอร์:</b> ต้องมีพิกัดกระแสไม่น้อยกว่า 125% ของ FLA (อ้างอิงสาย IEC 01 / THW กลุ่มติดตั้งที่ 2)</p>
+                        <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-2 leading-relaxed">
+                            <p>• <b>กระแสโหลดเต็มที่ (FLA):</b> ระบบ 3 เฟส = P(W) / (√3 × V<sub>LL</sub> × PF × Eff) และระบบ 1 เฟส = P(W) / (230 × PF × Eff) โดย 1 HP = 746 W</p>
+                            <p>• <b>พิกัดเบรกเกอร์ (วสท. บทที่ 6):</b> ชนิด Inverse Time สำหรับสตาร์ทแบบ DOL ไม่เกิน 250% ของ FLA เพื่อทนกระแสสตาร์ท (Inrush Current) กรณี Star-Delta หรือ Soft Starter แนะนำไม่เกิน 175% และ VFD ไม่เกิน 150%</p>
+                            <p>• <b>ขนาดสายไฟวงจรย่อยมอเตอร์ (ตารางที่ 5-20 วสท. 2564):</b> ต้องมีพิกัดกระแสไม่น้อยกว่า 125% ของ FLA โดยอ้างอิงกลุ่มการติดตั้งที่ 2 (ร้อยท่อเดินเกาะผนัง) ที่อุณหภูมิ 40°C แยกตามจำนวนตัวนำกระแสในท่อ คือ 1 เฟส (2 ตัวนำ) และ 3 เฟส (3 ตัวนำ)</p>
                             <p>• <b>โอเวอร์โหลดรีเลย์:</b> ตั้งค่าป้องกันโหลดเกินที่ 100%–115% ของ FLA</p>
-                            <p>• <b>สายดิน (EGC):</b> เลือกขนาดตามพิกัดเครื่องป้องกันกระแสเกิน (AT) อ้างอิงตารางที่ 4-1 มาตรฐาน วสท. 2564</p>
+                            <p>• <b>สายดิน (EGC) ตารางที่ 4-1:</b> โปรแกรมคำนวณขนาดสายดินจากพิกัดเบรกเกอร์ (AT) ตามตารางที่ 4-1 โดยตรง ซึ่งในวงจรมอเตอร์ที่เผื่อเบรกเกอร์สตาร์ทสูง ค่าจากตาราง 4-1 อาจใหญ่กว่าสายเฟส</p>
+                            <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-950 text-xs leading-relaxed">
+                                <b>หมายเหตุข้อยกเว้นมาตรฐาน วสท. 2564:</b> ข้อกำหนดการต่อลงดินระบุว่า <i>"ขนาดสายดินของบริภัณฑ์ไฟฟ้า (EGC) ไม่จำเป็นต้องใหญ่กว่าขนาดสายตัวนำเส้นไฟของวงจรนั้น"</i> ดังนั้นสามารถลดขนาดสายดินลงมาใช้ขนาดเท่ากับสายตัวนำเส้นไฟได้โดยไม่ผิดมาตรฐาน (อย่างไรก็ตาม ในงานโรงงานอุตสาหกรรมยังคงแนะนำให้ใช้ขนาดเต็มตามตาราง 4-1 เพื่อความแข็งแรงทางกล)
+                            </div>
                         </div>
                     </details>
                 </div>
@@ -296,7 +302,7 @@
             <!-- ===================================================================== -->
             <section id="tab-branch" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. คำนวณวงจรย่อยแบบครบวงจร (Branch Circuit All-in-One)</h2>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">2. คำนวณวงจรย่อยแบบครบวงจร (All-in-One Branch Circuit)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-0.5">เลือกประเภทโหลดและระบบเดินสาย เพื่อคำนวณเบรกเกอร์ สายไฟ (L, N, G) และขนาดท่อ/รางในหน้าเดียว</p>
                 </div>
 
@@ -304,59 +310,61 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ประเภทโหลด (Load Type)</label>
-                        <select id="bc-load" onchange="onBranchLoadChange()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="light">โคมไฟ (Lighting)</option>
-                            <option value="plug">ปลั๊กไฟ / เต้ารับ (Receptacle)</option>
-                            <option value="heater">เครื่องทำน้ำอุ่น (Water Heater)</option>
-                            <option value="ac_non">เครื่องปรับอากาศ (Non-Inverter)</option>
-                            <option value="ac_inv" selected>เครื่องปรับอากาศ (Inverter)</option>
+                        <select id="bc-load" onchange="onBranchLoadChange()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="ac_inv" selected>แอร์ Inverter</option>
+                            <option value="ac_non">แอร์ Non-Inverter</option>
+                            <option value="heater">เครื่องทำน้ำอุ่น</option>
+                            <option value="pump1">ปั๊มน้ำ 1 เฟส</option>
+                            <option value="plug">เต้ารับ 180VA/จุด</option>
+                            <option value="light">โคมไฟแสงสว่าง</option>
                             <option value="ev">EV Charger</option>
-                            <option value="pump1">ปั๊มน้ำ 1 เฟส (1-Phase Pump)</option>
-                            <option value="other">อื่นๆ (General Load)</option>
+                            <option value="other">โหลดทั่วไป</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กำลังไฟฟ้า</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5" id="bc-power-label">ขนาดโหลด</label>
                         <div class="flex">
-                            <input type="number" id="bc-power" value="18000" min="1" step="any" oninput="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                            <input type="number" id="bc-power" value="18000" min="1" step="any" oninput="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <select id="bc-unit" onchange="calcBranch()" class="bg-slate-100 border border-l-0 border-slate-300 text-slate-800 font-bold rounded-r-xl px-3 py-2.5 outline-none">
+                                <option value="BTU" selected>BTU</option>
                                 <option value="W">W</option>
                                 <option value="VA">VA</option>
-                                <option value="BTU" selected>BTU</option>
                                 <option value="HP">HP</option>
+                                <option value="QTY">จุด</option>
                             </select>
                         </div>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า / แรงดัน</label>
-                        <select id="bc-phase" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="1">1 เฟส 230V</option>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า</label>
+                        <select id="bc-phase" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="1" selected>1 เฟส 230V</option>
                             <option value="3">3 เฟส 400V</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">Power Factor (PF)</label>
-                        <input type="number" id="bc-pf" value="0.90" min="0.5" max="1" step="0.01" oninput="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                    </div>
-                    <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชนิดสายไฟ</label>
-                        <select id="bc-cable" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="IEC01">IEC 01 (THW 70°C)</option>
-                            <option value="NYY">NYY (70°C)</option>
-                            <option value="CV">CV (XLPE 90°C)</option>
-                            <option value="VCT">VCT (70°C)</option>
+                        <select id="bc-cable" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="IEC01" selected>IEC 01 (THW)</option>
+                            <option value="NYY">NYY</option>
+                            <option value="CV">CV (XLPE)</option>
+                            <option value="VCT">VCT</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ช่องเดินสาย (Raceway)</label>
-                        <select id="bc-raceway" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="PVC">ท่อ PVC</option>
+                        <select id="bc-raceway" onchange="calcBranch()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="PVC" selected>ท่อ PVC</option>
                             <option value="EMT">ท่อ EMT</option>
                             <option value="IMC">ท่อ IMC</option>
                             <option value="RSC">ท่อ RSC</option>
                             <option value="HDPE">ท่อ HDPE</option>
                             <option value="Wireway">ราง Wireway</option>
                         </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcBranch()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณวงจรย่อย
+                        </button>
                     </div>
                 </div>
 
@@ -365,63 +373,67 @@
 
                 <!-- Results -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 text-center">
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 text-center">
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">กระแสโหลด (FLA)</p>
                             <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="bc-res-fla">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
                             <p class="text-[11px] text-slate-400">เผื่อ <span id="bc-res-sf">125%</span></p>
                         </div>
-                        <div class="bg-brand-600 p-3.5 rounded-xl border border-brand-700 shadow-sm text-white">
-                            <p class="text-xs text-brand-100 font-semibold">เบรกเกอร์แนะนำ</p>
-                            <p class="text-2xl font-extrabold mt-1"><span id="bc-res-cb">0</span> <span class="text-xs font-semibold text-brand-200">AT</span></p>
+                        <div class="bg-blue-600 p-3.5 rounded-xl border border-blue-700 shadow-sm text-white">
+                            <p class="text-xs text-blue-100 font-semibold">เบรกเกอร์ (CB)</p>
+                            <p class="text-2xl font-extrabold mt-1"><span id="bc-res-cb">0</span> <span class="text-xs font-semibold text-blue-200">AT</span></p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">สายไฟ L, N (<span id="bc-res-ctype">IEC 01</span>)</p>
-                            <p class="text-2xl font-extrabold text-brand-700 mt-1"><span id="bc-res-csize">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                            <p class="text-2xl font-extrabold text-blue-600 mt-1"><span id="bc-res-csize">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                            <p class="text-[11px] text-slate-400">พิกัดสาย <span id="bc-res-cmax">0</span> A</p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">สายดิน EGC (G)</p>
+                            <p class="text-xs text-slate-500 font-semibold">สายดิน EGC (ตาราง 4-1)</p>
                             <p class="text-2xl font-extrabold text-emerald-600 mt-1"><span id="bc-res-egc">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
                         </div>
-                        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 shadow-sm text-white col-span-2 lg:col-span-1">
-                            <p class="text-xs text-slate-300 font-semibold">ขนาดช่องเดินสาย</p>
+                        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 shadow-sm text-white col-span-2 sm:col-span-2 lg:col-span-1">
+                            <p class="text-xs text-slate-300 font-semibold">ช่องเดินสาย</p>
                             <p class="text-lg font-extrabold text-amber-400 mt-1.5" id="bc-res-raceway">-</p>
                             <p class="text-[11px] text-slate-400" id="bc-res-fill">Fill: 0%</p>
                         </div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('branch', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
                         </button>
-                        <button onclick="printReport('2. คำนวณวงจรย่อย (Branch Circuit)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+                        <button onclick="printReport('2. คำนวณวงจรย่อย (All-in-One Branch Circuit)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-print"></i> พิมพ์รายงาน / PDF
                         </button>
                         <div class="flex-1"></div>
-                        <button onclick="quickPassBranchToVD()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                        <button onclick="quickPassBranchToVD()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-share"></i> ส่งค่าไปเช็กแรงดันตก
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (วงจรย่อย)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (วงจรย่อย)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
                             <p>• <b>โหลดต่อเนื่อง (Continuous Load):</b> เช่น เครื่องปรับอากาศ, เครื่องทำน้ำอุ่น, EV Charger ต้องเผื่อพิกัดเบรกเกอร์และสายไฟไม่น้อยกว่า 125% ของกระแสโหลด</p>
-                            <p>• <b>เต้ารับทั่วไป (Receptacle):</b> ตามมาตรฐาน วสท. คิดโหลด 180 VA/ชุด สายไฟขั้นต่ำ 2.5 mm² และเบรกเกอร์แนะนำ 16–20 AT</p>
+                            <p>• <b>เต้ารับทั่วไป (Receptacle):</b> ตามมาตรฐาน วสท. คิดโหลด 180 VA/จุด สายไฟขั้นต่ำ 2.5 mm² และเบรกเกอร์แนะนำ 16–20 AT</p>
+                            <p>• <b>พิกัดกระแสสายไฟ (ตารางที่ 5-20 วสท. 2564):</b> แยกคำนวณตามจำนวนตัวนำกระแส (1 เฟส = 2 ตัวนำ, 3 เฟส = 3 ตัวนำ)</p>
                             <p>• <b>ช่องเดินสาย (Fill Factor):</b> ท่อร้อยสาย (PVC, EMT, IMC, RSC, HDPE) พื้นที่หน้าตัดสายรวมต้องไม่เกิน 40% ของพื้นที่ในท่อ และราง Wireway ต้องไม่เกิน 20%</p>
-                            <p>• <b>สายดิน (EGC):</b> อ้างอิงขนาดขั้นต่ำตามพิกัดเบรกเกอร์ (AT) จากตารางที่ 4-1 มาตรฐาน วสท. 2564</p>
+                            <div class="p-2.5 bg-amber-50 border border-amber-200 rounded-lg text-amber-950 text-xs leading-relaxed">
+                                <b>หมายเหตุสายดิน (EGC) ตารางที่ 4-1:</b> ขนาดสายดินเลือกตามพิกัดเบรกเกอร์ (AT) ทั้งนี้ตามข้อยกเว้นมาตรฐาน วสท. 2564 ขนาดสายดินของบริภัณฑ์ไฟฟ้าไม่จำเป็นต้องใหญ่กว่าขนาดสายตัวนำเส้นไฟของวงจรนั้น
+                            </div>
                         </div>
                     </details>
                 </div>
             </section>
 
             <!-- ===================================================================== -->
-            <!-- TAB 3: CABLE & RACEWAY SIZING (WITH Ca, Cg & 7 GROUPS) -->
+            <!-- TAB 3: CABLE & RACEWAY SIZING -->
             <!-- ===================================================================== -->
             <section id="tab-cable" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
@@ -432,34 +444,15 @@
                 <!-- Inputs -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กระแสโหลดออกแบบ (Amp)</label>
-                        <input type="number" id="cs-amp" value="45" min="1" step="any" oninput="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                        <label class="inline-flex items-center gap-2 mt-2 cursor-pointer">
-                            <input type="checkbox" id="cs-cont" onchange="calcCable()" class="w-4 h-4 text-brand-600 rounded border-slate-300 focus:ring-brand-500">
-                            <span class="text-xs font-medium text-slate-700">เผื่อโหลดต่อเนื่อง 125%</span>
-                        </label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กระแสโหลดออกแบบ (A)</label>
+                        <input type="number" id="cs-amp" value="45" min="1" step="any" oninput="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า</label>
-                        <select id="cs-phase" onchange="onCablePhaseChange()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="3">3 เฟส 400V</option>
-                            <option value="1">1 เฟส 230V</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชนิดสายไฟ / อุณหภูมิฉนวน</label>
-                        <select id="cs-type" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="THW">IEC 01 (THW 70°C PVC)</option>
-                            <option value="NYY">NYY (70°C PVC)</option>
-                            <option value="CV">CV (90°C XLPE)</option>
-                        </select>
-                    </div>
-                    <div class="sm:col-span-2 lg:col-span-3">
+                    <div class="sm:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">กลุ่มการติดตั้ง (มาตรฐาน วสท. 2564 ครบ 7 กลุ่ม)</label>
-                        <select id="cs-group" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="cs-group" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="1">กลุ่ม 1 — ท่อฝังในผนังฉนวนความร้อน</option>
-                            <option value="2" selected>กลุ่ม 2 — ร้อยท่อเดินเกาะผนัง หรือฝังในคอนกรีต (มาตรฐานหลัก)</option>
-                            <option value="3">กลุ่ม 3 — เดินสายเกาะผนัง / รัดกิ๊บ</option>
+                            <option value="2" selected>กลุ่ม 2 — ร้อยท่อเดินเกาะผนัง หรือฝังในคอนกรีต</option>
+                            <option value="3">กลุ่ม 3 — เดินสายเกาะผนัง (รัดกิ๊บ)</option>
                             <option value="4">กลุ่ม 4 — ร้อยท่อฝังดิน</option>
                             <option value="5">กลุ่ม 5 — ฝังดินโดยตรง</option>
                             <option value="6">กลุ่ม 6 — เดินในรางเคเบิลแบบไม่มีช่องระบายอากาศ (Wireway)</option>
@@ -467,45 +460,59 @@
                         </select>
                     </div>
                     <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า</label>
+                        <select id="cs-system" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="1_2">1 เฟส 2 เส้น + G</option>
+                            <option value="3_3">3 เฟส 3 เส้น + G</option>
+                            <option value="3_4" selected>3 เฟส 4 เส้น + G</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชนิดฉนวนสายไฟ</label>
+                        <select id="cs-insul" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="PVC" selected>PVC 70°C (IEC 01 / THW / NYY)</option>
+                            <option value="XLPE">XLPE 90°C (CV)</option>
+                        </select>
+                    </div>
+                    <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">อุณหภูมิโดยรอบ (Ca)</label>
-                        <select id="cs-temp" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="cs-temp" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="30">30°C</option>
                             <option value="35">35°C</option>
-                            <option value="40" selected>40°C (มาตรฐานไทย 1.00)</option>
+                            <option value="40" selected>40°C (มาตรฐาน 1.00)</option>
                             <option value="45">45°C</option>
                             <option value="50">50°C</option>
                             <option value="55">55°C</option>
-                            <option value="60">60°C</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">จำนวนวงจรในกลุ่ม (Cg)</label>
-                        <select id="cs-cg" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="cs-cg" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="1.00" selected>1 วงจร (Cg = 1.00)</option>
                             <option value="0.80">2 วงจร (Cg = 0.80)</option>
                             <option value="0.70">3 วงจร (Cg = 0.70)</option>
                             <option value="0.65">4 วงจร (Cg = 0.65)</option>
                             <option value="0.60">5 วงจร (Cg = 0.60)</option>
                             <option value="0.57">6 วงจร (Cg = 0.57)</option>
-                            <option value="0.50">7–9 วงจร (Cg = 0.50)</option>
+                            <option value="0.54">7 วงจร (Cg = 0.54)</option>
+                            <option value="0.52">8 วงจร (Cg = 0.52)</option>
                         </select>
                     </div>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชนิดท่อ/ราง</label>
-                            <select id="cs-raceway" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-2.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                                <option value="EMT">EMT</option>
-                                <option value="IMC">IMC</option>
-                                <option value="RSC">RSC</option>
-                                <option value="PVC">PVC</option>
-                                <option value="HDPE">HDPE</option>
-                                <option value="Wireway">Wireway</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-700 mb-1.5">จำนวนสาย (เส้น)</label>
-                            <input type="number" id="cs-wires" value="5" min="1" max="50" oninput="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                        </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ชนิดท่อ / รางเดินสาย</label>
+                        <select id="cs-raceway" onchange="calcCable()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="EMT" selected>ท่อ EMT</option>
+                            <option value="IMC">ท่อ IMC</option>
+                            <option value="RSC">ท่อ RSC</option>
+                            <option value="PVC">ท่อ PVC</option>
+                            <option value="HDPE">ท่อ HDPE</option>
+                            <option value="Wireway">ราง Wireway</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcCable()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณสายไฟและท่อ
+                        </button>
                     </div>
                 </div>
 
@@ -514,33 +521,30 @@
 
                 <!-- Results -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
-                    <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 text-center">
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-center">
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">กระแสปรับแก้ (Iz)</p>
-                            <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="cs-res-iz">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
+                            <p class="text-xs text-slate-500 font-semibold">กระแสปรับแก้ (It)</p>
+                            <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="cs-res-it">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
                             <p class="text-[11px] text-slate-400">Ca=<span id="cs-res-ca">1.00</span>, Cg=<span id="cs-res-cg">1.00</span></p>
                         </div>
-                        <div class="bg-brand-600 p-3.5 rounded-xl border border-brand-700 shadow-sm text-white">
-                            <p class="text-xs text-brand-100 font-semibold">ขนาดสายไฟแนะนำ</p>
-                            <p class="text-2xl font-extrabold mt-1"><span id="cs-res-size">0</span> <span class="text-xs font-semibold text-brand-200">mm²</span></p>
-                            <p class="text-[11px] text-brand-200">พิกัดฐาน <span id="cs-res-base">0</span> A</p>
-                        </div>
-                        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">เบรกเกอร์แนะนำ</p>
-                            <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="cs-res-cb">0</span> <span class="text-xs font-semibold text-slate-500">AT</span></p>
+                        <div class="bg-blue-600 p-3.5 rounded-xl border border-blue-700 shadow-sm text-white">
+                            <p class="text-xs text-blue-100 font-semibold">ขนาดสายไฟแนะนำ</p>
+                            <p class="text-2xl font-extrabold mt-1"><span id="cs-res-size">0</span> <span class="text-xs font-semibold text-blue-200">mm²</span></p>
+                            <p class="text-[11px] text-blue-200">พิกัดกลุ่ม <span id="cs-res-base">0</span> A</p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">สายดิน EGC (ตาราง 4-1)</p>
                             <p class="text-2xl font-extrabold text-emerald-600 mt-1"><span id="cs-res-egc">0</span> <span class="text-xs font-semibold text-slate-500">mm²</span></p>
+                            <p class="text-[11px] text-slate-400">เบรกเกอร์ ≈ <span id="cs-res-cb">0</span> AT</p>
                         </div>
-                        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 shadow-sm text-white col-span-2 lg:col-span-1">
+                        <div class="bg-slate-900 p-3.5 rounded-xl border border-slate-800 shadow-sm text-white">
                             <p class="text-xs text-slate-300 font-semibold">ขนาดท่อ / ราง</p>
                             <p class="text-lg font-extrabold text-amber-400 mt-1.5" id="cs-res-raceway">-</p>
                             <p class="text-[11px] text-slate-400" id="cs-res-fill">Fill: 0%</p>
                         </div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('cable', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
@@ -549,20 +553,20 @@
                             <i class="fa-solid fa-print"></i> พิมพ์รายงาน / PDF
                         </button>
                         <div class="flex-1"></div>
-                        <button onclick="quickPassCableToVD()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                        <button onclick="quickPassCableToVD()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-share"></i> ส่งขนาดสายและกระแสไปเช็กแรงดันตก
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (การเลือกสายไฟและท่อ)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (การเลือกสายไฟและท่อ)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
-                            <p>• <b>สูตรกระแสปรับแก้ (Derating):</b> I<sub>z</sub> = I<sub>design</sub> / (C<sub>a</sub> × C<sub>g</sub>) โดย C<sub>a</sub> คือตัวคูณอุณหภูมิโดยรอบ (อ้างอิง 40°C = 1.00 แยกตามฉนวน PVC 70°C และ XLPE 90°C) และ C<sub>g</sub> คือตัวคูณการเดินสายรวมกลุ่ม</p>
-                            <p>• <b>กลุ่มการติดตั้งทั้ง 7 กลุ่ม:</b> ปรับพิกัดกระแสตามลักษณะการระบายความร้อนของแต่ละกลุ่มตามตาราง วสท. 2564</p>
+                            <p>• <b>สูตรกระแสปรับแก้ (Derating):</b> I<sub>t</sub> = I<sub>design</sub> / (C<sub>a</sub> × C<sub>g</sub>) โดย C<sub>a</sub> คือตัวคูณอุณหภูมิโดยรอบ (อ้างอิง 40°C = 1.00 แยกตามฉนวน PVC 70°C และ XLPE 90°C) และ C<sub>g</sub> คือตัวคูณการเดินสายรวมกลุ่ม</p>
+                            <p>• <b>พิกัดกระแสตามจำนวนตัวนำ (ตารางที่ 5-20 วสท. 2564):</b> ระบบ 1 เฟส ใช้ค่าพิกัด 2 ตัวนำกระแส และระบบ 3 เฟส ใช้ค่าพิกัด 3 ตัวนำกระแส พร้อมปรับค่าตามกลุ่มการติดตั้งทั้ง 7 กลุ่ม</p>
                             <p>• <b>พื้นที่หน้าตัดช่องเดินสาย:</b> ท่อร้อยสายคิดพื้นที่บรรจุสูงสุด 40% (กรณีมากกว่า 2 เส้น) และราง Wireway คิดสูงสุด 20%</p>
                         </div>
                     </details>
@@ -570,19 +574,19 @@
             </section>
 
             <!-- ===================================================================== -->
-            <!-- TAB 4: TRANSFORMER -->
+            <!-- TAB 4: TRANSFORMER SIZING -->
             <!-- ===================================================================== -->
             <section id="tab-trafo" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">4. คำนวณหม้อแปลงไฟฟ้า (Transformer & MDB)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณกระแสพิกัดด้านแรงต่ำ (FLA), เมนเบรกเกอร์ตู้ MDB (125%) และสายต่อหลักดิน (GEC)</p>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">4. คำนวณหม้อแปลงไฟฟ้า (Transformer Sizing)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณกระแสพิกัดด้านแรงต่ำ (FLA), เมนเบรกเกอร์ตู้ MDB และแนวทางการเดินสายเมน/บัสบาร์</p>
                 </div>
 
                 <!-- Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ขนาดหม้อแปลง (kVA)</label>
-                        <select id="tf-kva" onchange="calcTrafo()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="tf-kva" onchange="calcTrafo()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="50">50 kVA</option>
                             <option value="100">100 kVA</option>
                             <option value="160">160 kVA</option>
@@ -600,11 +604,23 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">แรงดันด้านแรงต่ำ (Secondary Voltage)</label>
-                        <select id="tf-volt" onchange="calcTrafo()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="400" selected>400V (3 เฟส 4 สาย 230/400V)</option>
-                            <option value="380">380V (3 เฟส 4 สาย 220/380V)</option>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">แรงดันด้านแรงต่ำ (LV)</label>
+                        <select id="tf-volt" onchange="calcTrafo()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="400" selected>400/230V (3 เฟส 4 สาย)</option>
+                            <option value="380">380/220V (3 เฟส 4 สาย)</option>
                         </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ตัวคูณ Main CB</label>
+                        <select id="tf-factor" onchange="calcTrafo()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="1.25" selected>1.25x (มาตรฐาน วสท.)</option>
+                            <option value="1.0">1.00x (ตามพิกัด FLA)</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcTrafo()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณหม้อแปลง
+                        </button>
                     </div>
                 </div>
 
@@ -618,45 +634,45 @@
                             <p class="text-xs text-slate-500 font-semibold">กระแสแรงต่ำเต็มพิกัด (FLA)</p>
                             <p class="text-3xl font-extrabold text-slate-900 mt-1"><span id="tf-res-fla">0</span> <span class="text-sm font-semibold text-slate-500">A</span></p>
                         </div>
-                        <div class="bg-brand-600 p-4 rounded-xl border border-brand-700 shadow-sm text-white">
-                            <p class="text-xs text-brand-100 font-semibold">Main Breaker MDB (125%)</p>
-                            <p class="text-3xl font-extrabold mt-1"><span id="tf-res-mdb">0</span> <span class="text-sm font-semibold text-brand-200">AT</span></p>
-                            <p class="text-[11px] text-brand-200 mt-0.5" id="tf-res-frame">MCCB / ACB</p>
+                        <div class="bg-blue-600 p-4 rounded-xl border border-blue-700 shadow-sm text-white">
+                            <p class="text-xs text-blue-100 font-semibold">Main CB ตู้ MDB</p>
+                            <p class="text-3xl font-extrabold mt-1"><span id="tf-res-mdb">0</span> <span class="text-sm font-semibold text-blue-200">AT</span></p>
+                            <p class="text-[11px] text-blue-200 mt-0.5" id="tf-res-frame">MCCB / ACB</p>
                         </div>
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">สายต่อหลักดิน (GEC)</p>
-                            <p class="text-3xl font-extrabold text-emerald-600 mt-1"><span id="tf-res-gec">0</span> <span class="text-sm font-semibold text-slate-500">mm²</span></p>
-                            <p class="text-[11px] text-slate-400 mt-0.5">ทองแดงเปลือย / หุ้มฉนวน</p>
+                            <p class="text-xs text-slate-500 font-semibold">แนวทางบัสบาร์ / สายเมน</p>
+                            <p class="text-base font-bold text-slate-900 mt-2" id="tf-res-bus">-</p>
+                            <p class="text-[11px] text-emerald-600 font-semibold mt-0.5">GEC: <span id="tf-res-gec">0</span> mm²</p>
                         </div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('trafo', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
                         </button>
-                        <button onclick="printReport('4. คำนวณหม้อแปลงไฟฟ้า (Transformer)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+                        <button onclick="printReport('4. คำนวณหม้อแปลงไฟฟ้า (Transformer Sizing)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-print"></i> พิมพ์รายงาน / PDF
                         </button>
                         <div class="flex-1"></div>
-                        <button onclick="quickPassTrafoToSC()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
-                            <i class="fa-solid fa-share"></i> ส่งค่าไปแท็บกระแสลัดวงจร (kA)
+                        <button onclick="quickPassTrafoToSC()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                            <i class="fa-solid fa-share"></i> ส่งค่าไปแท็บกระแสลัดวงจร
                         </button>
-                        <button onclick="quickPassTrafoToCable()" class="inline-flex items-center gap-1.5 bg-brand-50 hover:bg-brand-100 text-brand-700 border border-brand-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
+                        <button onclick="quickPassTrafoToCable()" class="inline-flex items-center gap-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-semibold px-3 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-share"></i> ส่งกระแสไปแท็บสายไฟ
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (หม้อแปลงและตู้ MDB)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (หม้อแปลงและตู้ MDB)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
                             <p>• <b>กระแสพิกัดด้านแรงต่ำ (FLA):</b> I<sub>FLA</sub> = (kVA × 1000) / (√3 × V<sub>LL</sub>)</p>
                             <p>• <b>เมนเบรกเกอร์ตู้ MDB:</b> ตามมาตรฐาน วสท. บทที่ 7 กำหนดให้ขนาดเครื่องป้องกันด้านแรงต่ำไม่เกิน 125% ของพิกัดกระแสหม้อแปลง (ปัดขึ้นเป็นพิกัดมาตรฐาน MCCB/ACB)</p>
-                            <p>• <b>สายต่อหลักดิน (GEC):</b> เลือกขนาดทองแดงตามพิกัดเมนเบรกเกอร์และขนาดสายเมนประธาน อ้างอิงตารางที่ 4-1 และ 4-2 วสท. 2564 (สูงสุดไม่จำเป็นต้องเกิน 95 mm² สำหรับหลักดินทั่วไป)</p>
+                            <p>• <b>สายต่อหลักดิน (GEC):</b> เลือกขนาดทองแดงตามพิกัดเมนเบรกเกอร์และขนาดสายเมนประธาน อ้างอิงตารางที่ 4-1 และ 4-2 วสท. 2564</p>
                         </div>
                     </details>
                 </div>
@@ -668,29 +684,34 @@
             <section id="tab-pf" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
                     <h2 class="text-lg sm:text-xl font-bold text-slate-900">5. คำนวณปรับปรุงค่าเพาเวอร์แฟกเตอร์ (Power Factor Correction)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณขนาด Capacitor Bank (kVAR), กระแสคาปาซิเตอร์, เบรกเกอร์, สายไฟ และจำนวน Step</p>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณขนาด Capacitor Bank (kVAR), การจัด Step, กระแสพิกัด, เบรกเกอร์และสายไฟ (135%)</p>
                 </div>
 
                 <!-- Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กำลังไฟฟ้าจริง (Active Power kW)</label>
-                        <input type="number" id="pf-kw" value="250" min="1" step="any" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กำลังไฟฟ้าจริง (kW)</label>
+                        <input type="number" id="pf-kw" value="250" min="1" step="any" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ค่า PF เดิม (Current PF)</label>
-                        <input type="number" id="pf-old" value="0.75" min="0.3" max="0.99" step="0.01" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">PF เดิม</label>
+                        <input type="number" id="pf-old" value="0.72" min="0.3" max="0.99" step="0.01" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ค่า PF เป้าหมาย (Target PF)</label>
-                        <input type="number" id="pf-new" value="0.95" min="0.5" max="1.0" step="0.01" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">PF เป้าหมาย</label>
+                        <input type="number" id="pf-new" value="0.95" min="0.5" max="1.0" step="0.01" oninput="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">แรงดันระบบ (3 เฟส)</label>
-                        <select id="pf-volt" onchange="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="400" selected>400V (3-Phase)</option>
-                            <option value="415">415V (3-Phase)</option>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบแรงดัน</label>
+                        <select id="pf-volt" onchange="calcPF()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="400_3" selected>400V 3 เฟส</option>
+                            <option value="230_1">230V 1 เฟส</option>
                         </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcPF()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณ PF
+                        </button>
                     </div>
                 </div>
 
@@ -700,17 +721,17 @@
                 <!-- Results -->
                 <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 sm:p-5 space-y-4">
                     <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 text-center">
-                        <div class="bg-brand-600 p-3.5 rounded-xl border border-brand-700 shadow-sm text-white col-span-2 lg:col-span-1">
-                            <p class="text-xs text-brand-100 font-semibold">ขนาด Capacitor Bank</p>
-                            <p class="text-2xl font-extrabold mt-1"><span id="pf-res-kvar">0</span> <span class="text-xs font-semibold text-brand-200">kVAR</span></p>
+                        <div class="bg-blue-600 p-3.5 rounded-xl border border-blue-700 shadow-sm text-white col-span-2 lg:col-span-1">
+                            <p class="text-xs text-blue-100 font-semibold">ขนาด Capacitor</p>
+                            <p class="text-2xl font-extrabold mt-1"><span id="pf-res-kvar">0</span> <span class="text-xs font-semibold text-blue-200">kVAR</span></p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">กระแสคาปาซิเตอร์ (Ic)</p>
                             <p class="text-2xl font-extrabold text-slate-900 mt-1"><span id="pf-res-ic">0</span> <span class="text-xs font-semibold text-slate-500">A</span></p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">เบรกเกอร์ (135–150%)</p>
-                            <p class="text-2xl font-extrabold text-brand-700 mt-1"><span id="pf-res-cb">0</span> <span class="text-xs font-semibold text-slate-500">AT</span></p>
+                            <p class="text-xs text-slate-500 font-semibold">เบรกเกอร์ (≥135%)</p>
+                            <p class="text-2xl font-extrabold text-blue-600 mt-1"><span id="pf-res-cb">0</span> <span class="text-xs font-semibold text-slate-500">AT</span></p>
                         </div>
                         <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
                             <p class="text-xs text-slate-500 font-semibold">สายไฟ (≥135% Ic)</p>
@@ -722,7 +743,7 @@
                         </div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('pf', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
@@ -732,10 +753,10 @@
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (Capacitor Bank)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (Capacitor Bank)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
@@ -748,26 +769,27 @@
             </section>
 
             <!-- ===================================================================== -->
-            <!-- TAB 6: VOLTAGE DROP (WITH AC RESISTANCE R & REACTANCE X) -->
+            <!-- TAB 6: VOLTAGE DROP -->
             <!-- ===================================================================== -->
             <section id="tab-vd" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">6. คำนวณแรงดันตก (Voltage Drop — คิดค่า R และ X)</h2>
-                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณแรงดันตกอย่างแม่นยำด้วยค่าความต้านทาน AC (R) และรีแอกแตนซ์ (X) ที่ 50Hz พร้อมแนะนำขนาดสายอัตโนมัติ</p>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">6. คำนวณแรงดันตก (Voltage Drop)</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">คำนวณแรงดันตก (Vd และ %Vd) ด้วยค่า R และ X พร้อมแนะนำขนาดสายทองแดงขั้นต่ำอัตโนมัติ</p>
                 </div>
 
                 <!-- Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 no-print">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระบบไฟฟ้า</label>
-                        <select id="vd-phase" onchange="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
-                            <option value="3" selected>3 เฟส 400V</option>
-                            <option value="1">1 เฟส 230V</option>
+                        <select id="vd-phase" onchange="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                            <option value="3_400" selected>3 เฟส 400V</option>
+                            <option value="3_380">3 เฟส 380V</option>
+                            <option value="1_230">1 เฟส 230V</option>
                         </select>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ขนาดสายทองแดง (mm²)</label>
-                        <select id="vd-cable" onchange="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="vd-cable" onchange="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="1.5">1.5 sq.mm</option>
                             <option value="2.5">2.5 sq.mm</option>
                             <option value="4">4 sq.mm</option>
@@ -783,21 +805,24 @@
                             <option value="150">150 sq.mm</option>
                             <option value="185">185 sq.mm</option>
                             <option value="240">240 sq.mm</option>
-                            <option value="300">300 sq.mm</option>
-                            <option value="400">400 sq.mm</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กระแสโหลด (A)</label>
-                        <input type="number" id="vd-amp" value="35" min="0.1" step="any" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">กระแสโหลดเต็มที่ (A)</label>
+                        <input type="number" id="vd-amp" value="35" min="0.1" step="any" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระยะทาง (เมตร)</label>
-                        <input type="number" id="vd-dist" value="80" min="1" step="any" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1.5">ระยะทางเดินสาย (เมตร)</label>
+                        <input type="number" id="vd-dist" value="80" min="1" step="any" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">Power Factor (cos θ)</label>
-                        <input type="number" id="vd-pf" value="0.85" min="0.5" max="1" step="0.01" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <input type="number" id="vd-pf" value="0.85" min="0.5" max="1" step="0.01" oninput="calcVD()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcVD()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณแรงดันตก
+                        </button>
                     </div>
                 </div>
 
@@ -813,19 +838,19 @@
                             <p class="text-[11px] text-slate-400 mt-1">R = <span id="vd-res-r">0</span> Ω/km, X = <span id="vd-res-x">0</span> Ω/km</p>
                         </div>
                         <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-                            <p class="text-xs text-slate-500 font-semibold">คิดเป็นเปอร์เซ็นต์ (%VD)</p>
+                            <p class="text-xs text-slate-500 font-semibold">คิดเป็นเปอร์เซ็นต์ (%Vd)</p>
                             <p class="text-3xl font-extrabold text-slate-900 mt-1"><span id="vd-res-perc">0</span><span class="text-lg font-bold text-slate-500">%</span></p>
                             <div id="vd-res-badge" class="inline-block mt-1.5 px-3 py-1 rounded-full text-xs font-bold"></div>
                         </div>
                     </div>
 
-                    <!-- Auto Suggestion Box when > 3% -->
+                    <!-- Auto Recommendation Box when > 3% -->
                     <div id="vd-suggest-box" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex items-center gap-3 text-amber-900 text-xs sm:text-sm">
                         <i class="fa-solid fa-lightbulb text-amber-500 text-lg"></i>
                         <div id="vd-suggest-text"></div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('vd', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
@@ -835,10 +860,10 @@
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (แรงดันตก)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (แรงดันตก)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
@@ -854,15 +879,15 @@
             <!-- ===================================================================== -->
             <section id="tab-sc" class="tab-content space-y-6">
                 <div class="border-b border-slate-200 pb-3">
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">7. คำนวณกระแสลัดวงจร (Short Circuit Current — kA)</h2>
+                    <h2 class="text-lg sm:text-xl font-bold text-slate-900">7. คำนวณกระแสลัดวงจร (Short Circuit - kA)</h2>
                     <p class="text-xs sm:text-sm text-slate-500 mt-0.5">ประเมินกระแสลัดวงจรสมมาตร 3 เฟสที่ขั้วหม้อแปลง (Infinite Bus) เพื่อเลือกพิกัดทนกระแสลัดวงจร (IC)</p>
                 </div>
 
                 <!-- Inputs -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 no-print">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">ขนาดหม้อแปลง (kVA)</label>
-                        <select id="sc-kva" onchange="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="sc-kva" onchange="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="50">50 kVA</option>
                             <option value="100">100 kVA</option>
                             <option value="160">160 kVA</option>
@@ -882,16 +907,21 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">เปอร์เซ็นต์อิมพีแดนซ์ (%Z)</label>
                         <div class="flex">
-                            <input type="number" id="sc-z" value="4.0" min="1" max="15" step="0.1" oninput="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                            <input type="number" id="sc-z" value="4.0" min="1" max="15" step="0.1" oninput="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 font-semibold rounded-l-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <span class="bg-slate-100 border border-l-0 border-slate-300 text-slate-700 font-bold rounded-r-xl px-3.5 py-2.5">%</span>
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1.5">แรงดันด้านแรงต่ำ (V)</label>
-                        <select id="sc-volt" onchange="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white">
+                        <select id="sc-volt" onchange="calcSC()" class="w-full bg-slate-50 border border-slate-300 text-slate-900 rounded-xl px-3.5 py-2.5 outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white">
                             <option value="400" selected>400V (3 เฟส)</option>
                             <option value="380">380V (3 เฟส)</option>
                         </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button onclick="calcSC()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 px-4 rounded-xl transition-colors shadow-sm">
+                            <i class="fa-solid fa-calculator mr-1.5"></i> คำนวณ Short Circuit
+                        </button>
                     </div>
                 </div>
 
@@ -915,20 +945,20 @@
                         </div>
                     </div>
 
-                    <!-- Action Bar -->
+                    <!-- Action Buttons -->
                     <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 no-print">
                         <button onclick="copySummary('sc', this)" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-regular fa-copy"></i> คัดลอกสรุปผล (LINE)
                         </button>
-                        <button onclick="printReport('7. คำนวณกระแสลัดวงจร (Short Circuit)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
+                        <button onclick="printReport('7. คำนวณกระแสลัดวงจร (Short Circuit - kA)')" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
                             <i class="fa-solid fa-print"></i> พิมพ์รายงาน / PDF
                         </button>
                     </div>
 
-                    <!-- EIT 2564 Reference -->
+                    <!-- Collapsible EIT 2564 Reference -->
                     <details class="bg-white rounded-xl border border-slate-200 group">
-                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-brand-600">
-                            <span><i class="fa-solid fa-book-bookmark text-brand-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (กระแสลัดวงจร)</span>
+                        <summary class="font-semibold text-xs sm:text-sm text-slate-700 p-3.5 flex justify-between items-center cursor-pointer group-hover:text-blue-600">
+                            <span><i class="fa-solid fa-book-bookmark text-blue-600 mr-2"></i>รายละเอียดอ้างอิงมาตรฐาน วสท. 2564 (กระแสลัดวงจร)</span>
                             <i class="fa-solid fa-chevron-down text-slate-400 transition-transform group-open:rotate-180"></i>
                         </summary>
                         <div class="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 border-t border-slate-100 space-y-1.5 leading-relaxed">
@@ -945,86 +975,92 @@
 
     <!-- Footer -->
     <footer class="text-center text-xs text-slate-400 py-4 border-t border-slate-200 bg-white no-print">
-        Synapse Electric — เครื่องมือช่วยคำนวณเบื้องต้นตามมาตรฐาน วสท. 2564 (ควรตรวจสอบโดยวิศวกรไฟฟ้าก่อนใช้งานจริง)
+        Synapse Electric — โปรแกรมช่วยคำนวณเบื้องต้นตามมาตรฐาน วสท. 2564 (ควรตรวจสอบโดยวิศวกรไฟฟ้าก่อนใช้งานจริง)
     </footer>
 
     <!-- ===================================================================== -->
-    <!-- JAVASCRIPT ENGINEERING ENGINE -->
+    <!-- JAVASCRIPT ENGINEERING ENGINE (ALL EIT 2564 TABLES IN BACKGROUND) -->
     <!-- ===================================================================== -->
     <script>
-        // Standard Thai Breaker Ratings (AT)
-        const BREAKER_RATINGS = [10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000];
+        // Standard Breaker Ratings (AT) & Interrupting Capacity (kA)
+        const BREAKER_RATINGS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100, 125, 160, 200, 250, 320, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3200, 4000];
         const IC_RATINGS = [10, 18, 25, 36, 50, 65, 85, 100];
 
-        // Copper Cable Table: size (mm²), Group 2 Base Ampacity (70°C PVC 3-phase), 90°C XLPE (3-phase), Overall Area (mm² approx THW/IEC01), AC R (ohm/km at 70°C), X (ohm/km at 50Hz)
+        // EIT 2564 Background Cable Table (Table 5-20, THW/IEC 01, 40°C, Group 2)
+        // amp1 = 1-phase (2 loaded conductors), amp3 = 3-phase (3 loaded conductors)
         const CABLE_DATA = [
-            { size: 1.5, amp70: 15,  amp90: 19,  area: 9.6,   r: 14.48, x: 0.115 },
-            { size: 2.5, amp70: 21,  amp90: 26,  area: 12.6,  r: 8.87,  x: 0.110 },
-            { size: 4,   amp70: 28,  amp90: 35,  area: 16.6,  r: 5.52,  x: 0.102 },
-            { size: 6,   amp70: 36,  amp90: 45,  area: 21.2,  r: 3.69,  x: 0.098 },
-            { size: 10,  amp70: 50,  amp90: 63,  area: 33.2,  r: 2.19,  x: 0.092 },
-            { size: 16,  amp70: 68,  amp90: 85,  area: 45.4,  r: 1.38,  x: 0.088 },
-            { size: 25,  amp70: 89,  amp90: 112, area: 68.8,  r: 0.875, x: 0.086 },
-            { size: 35,  amp70: 110, amp90: 138, area: 89.9,  r: 0.633, x: 0.084 },
-            { size: 50,  amp70: 134, amp90: 168, area: 120.7, r: 0.469, x: 0.083 },
-            { size: 70,  amp70: 171, amp90: 213, area: 162.8, r: 0.328, x: 0.081 },
-            { size: 95,  amp70: 207, amp90: 258, area: 226.9, r: 0.239, x: 0.080 },
-            { size: 120, amp70: 239, amp90: 299, area: 277.5, r: 0.190, x: 0.079 },
-            { size: 150, amp70: 275, amp90: 344, area: 346.3, r: 0.155, x: 0.079 },
-            { size: 185, amp70: 317, amp90: 392, area: 426.3, r: 0.125, x: 0.078 },
-            { size: 240, amp70: 374, amp90: 461, area: 555.7, r: 0.097, x: 0.078 },
-            { size: 300, amp70: 425, amp90: 530, area: 690.0, r: 0.079, x: 0.077 },
-            { size: 400, amp70: 495, amp90: 615, area: 910.0, r: 0.063, x: 0.077 }
+            { size: 1.5, amp1: 15,  amp3: 13.5, area: 8.55,  r: 12.1,   x: 0.115 },
+            { size: 2.5, amp1: 21,  amp3: 18,   area: 11.9,  r: 7.41,   x: 0.108 },
+            { size: 4,   amp1: 28,  amp3: 24,   area: 15.2,  r: 4.61,   x: 0.102 },
+            { size: 6,   amp1: 36,  amp3: 31,   area: 22.9,  r: 3.08,   x: 0.097 },
+            { size: 10,  amp1: 50,  amp3: 44,   area: 36.3,  r: 1.83,   x: 0.091 },
+            { size: 16,  amp1: 66,  amp3: 59,   area: 50.3,  r: 1.15,   x: 0.086 },
+            { size: 25,  amp1: 88,  amp3: 77,   area: 75.4,  r: 0.727,  x: 0.083 },
+            { size: 35,  amp1: 109, amp3: 96,   area: 98.5,  r: 0.524,  x: 0.080 },
+            { size: 50,  amp1: 131, amp3: 117,  area: 126.7, r: 0.387,  x: 0.078 },
+            { size: 70,  amp1: 167, amp3: 149,  area: 176.7, r: 0.268,  x: 0.076 },
+            { size: 95,  amp1: 202, amp3: 180,  area: 237.8, r: 0.193,  x: 0.074 },
+            { size: 120, amp1: 234, amp3: 208,  area: 292.6, r: 0.153,  x: 0.073 },
+            { size: 150, amp1: 261, amp3: 228,  area: 356.3, r: 0.124,  x: 0.072 },
+            { size: 185, amp1: 297, amp3: 262,  area: 441.2, r: 0.0991, x: 0.071 },
+            { size: 240, amp1: 348, amp3: 309,  area: 564.1, r: 0.0754, x: 0.070 }
         ];
 
-        // EIT 2564 Ambient Temp Correction Factors (Ca) - Base 40°C = 1.00
-        const CA_70 = { 30: 1.15, 35: 1.08, 40: 1.00, 45: 0.91, 50: 0.82, 55: 0.71, 60: 0.58 };
-        const CA_90 = { 30: 1.10, 35: 1.05, 40: 1.00, 45: 0.95, 50: 0.89, 55: 0.84, 60: 0.77 };
+        // Temperature Correction Factors (Ca) relative to 40°C standard
+        const CA_PVC  = { 30: 1.15, 35: 1.08, 40: 1.00, 45: 0.91, 50: 0.82, 55: 0.71 };
+        const CA_XLPE = { 30: 1.10, 35: 1.05, 40: 1.00, 45: 0.95, 50: 0.89, 55: 0.84 };
 
         // Installation Group Multipliers relative to Group 2
         const GROUP_MULT = {
-            1: 0.78, // ท่อฝังในผนังฉนวน
-            2: 1.00, // ร้อยท่อเกาะผนัง/ฝังปูน (Base)
-            3: 1.15, // เดินเกาะผนัง/รัดกิ๊บ
-            4: 0.95, // ร้อยท่อฝังดิน
-            5: 1.08, // ฝังดินโดยตรง
-            6: 0.98, // ราง Wireway ไม่มีช่องระบายอากาศ
-            7: 1.22  // ราง Cable Tray ระบายอากาศ
+            1: 0.82, // กลุ่ม 1: ท่อฝังในผนังฉนวนความร้อน
+            2: 1.00, // กลุ่ม 2: ร้อยท่อเดินเกาะผนัง หรือฝังในคอนกรีต
+            3: 1.14, // กลุ่ม 3: เดินสายเกาะผนัง (รัดกิ๊บ)
+            4: 1.05, // กลุ่ม 4: ร้อยท่อฝังดิน
+            5: 1.15, // กลุ่ม 5: ฝังดินโดยตรง
+            6: 0.95, // กลุ่ม 6: เดินในราง Wireway
+            7: 1.22  // กลุ่ม 7: วางบนราง Cable Tray
         };
 
-        // Conduit Internal Areas (mm²)
+        // Standard Conduit Internal Areas (sq.mm)
         const CONDUITS = [
-            { name: '1/2"', area: 196 },
-            { name: '3/4"', area: 342 },
-            { name: '1"', area: 557 },
-            { name: '1-1/4"', area: 966 },
-            { name: '1-1/2"', area: 1314 },
-            { name: '2"', area: 2165 },
-            { name: '2-1/2"', area: 3085 },
-            { name: '3"', area: 4760 },
-            { name: '4"', area: 8210 }
+            { name: '1/2" (15mm)',   area: 196 },
+            { name: '3/4" (20mm)',   area: 342 },
+            { name: '1" (25mm)',     area: 554 },
+            { name: '1-1/4" (32mm)', area: 956 },
+            { name: '1-1/2" (40mm)', area: 1300 },
+            { name: '2" (50mm)',     area: 2140 },
+            { name: '2-1/2" (65mm)', area: 3150 },
+            { name: '3" (80mm)',     area: 4760 },
+            { name: '3-1/2" (90mm)', area: 6350 },
+            { name: '4" (100mm)',    area: 8200 }
         ];
 
-        // Wireway Internal Areas (mm²)
+        // Standard Wireway Internal Areas (sq.mm)
         const WIREWAYS = [
-            { name: '50×50 mm', area: 2500 },
-            { name: '75×75 mm', area: 5625 },
+            { name: '50×50 mm',   area: 2500 },
+            { name: '75×75 mm',   area: 5625 },
+            { name: '100×75 mm',  area: 7500 },
             { name: '100×100 mm', area: 10000 },
             { name: '150×100 mm', area: 15000 },
             { name: '150×150 mm', area: 22500 },
+            { name: '200×100 mm', area: 20000 },
             { name: '200×150 mm', area: 30000 },
-            { name: '200×200 mm', area: 40000 },
             { name: '300×150 mm', area: 45000 }
         ];
 
-        // Helper: Select Standard Breaker
-        function getBreaker(amps) {
-            return BREAKER_RATINGS.find(b => b >= amps) || BREAKER_RATINGS[BREAKER_RATINGS.length - 1];
+        // Helper: Select standard breaker >= target
+        function getBreaker(target) {
+            return BREAKER_RATINGS.find(b => b >= target) || Math.ceil(target / 100) * 100;
+        }
+
+        // Helper: Get base Group 2 ampacity (separates 1-phase 2 conductors vs 3-phase 3 conductors)
+        function getBaseAmpacity(cableObj, phase, isXLPE) {
+            const base = (phase === 3) ? cableObj.amp3 : cableObj.amp1;
+            return isXLPE ? Math.round(base * 1.25) : base;
         }
 
         // Helper: EIT 2564 Table 4-1 Grounding Wire (EGC) by Breaker AT
         function getEGC(cbAT) {
-            if (cbAT <= 16) return 2.5;
             if (cbAT <= 20) return 2.5;
             if (cbAT <= 60) return 6;
             if (cbAT <= 100) return 10;
@@ -1040,16 +1076,16 @@
             return 240;
         }
 
-        // Helper: Select Raceway Size
+        // Helper: Select Raceway Size (40% max fill for conduit, 20% max fill for wireway)
         function getRaceway(racewayType, totalWireArea) {
             if (racewayType === 'Wireway') {
-                const reqArea = totalWireArea / 0.20; // 20% max fill
+                const reqArea = totalWireArea / 0.20;
                 const w = WIREWAYS.find(x => x.area >= reqArea);
                 if (!w) return { label: 'Wireway >300×150 mm', fill: '>20%' };
                 const fill = ((totalWireArea / w.area) * 100).toFixed(1);
                 return { label: `Wireway ${w.name}`, fill: `Fill: ${fill}% (≤20%)` };
             } else {
-                const reqArea = totalWireArea / 0.40; // 40% max fill
+                const reqArea = totalWireArea / 0.40;
                 const c = CONDUITS.find(x => x.area >= reqArea);
                 if (!c) return { label: `${racewayType} >4"`, fill: '>40%' };
                 const fill = ((totalWireArea / c.area) * 100).toFixed(1);
@@ -1079,7 +1115,7 @@
             }, 2500);
         }
 
-        // UI: Copy to Clipboard (iFrame safe using execCommand)
+        // UI: Copy to Clipboard (iFrame safe)
         function copyToClipboard(text, btnEl) {
             const ta = document.createElement('textarea');
             ta.value = text;
@@ -1109,34 +1145,41 @@
             window.print();
         }
 
-        // Store latest summary texts for Copy feature
+        // Summary storage
         const summaries = {};
         function copySummary(key, btnEl) {
             if (summaries[key]) copyToClipboard(summaries[key], btnEl);
         }
 
         // =====================================================================
-        // TAB 1: MOTOR CALCULATION
+        // TAB 1: MOTOR CIRCUIT
         // =====================================================================
         let lastMotor = {};
         function calcMotor() {
             const power = parseFloat(document.getElementById('m-power').value) || 0;
             const unit = document.getElementById('m-unit').value;
-            const phase = parseInt(document.getElementById('m-phase').value);
-            const startMult = parseFloat(document.getElementById('m-start').value);
+            const phaseVal = document.getElementById('m-phase').value;
+            const [phaseStr, voltStr] = phaseVal.split('_');
+            const phase = parseInt(phaseStr);
+            const volts = parseInt(voltStr);
+
+            const startVal = document.getElementById('m-start').value;
+            const startMult = parseFloat(startVal);
             const startLabel = document.getElementById('m-start').options[document.getElementById('m-start').selectedIndex].text;
             const pf = parseFloat(document.getElementById('m-pf').value) || 0.85;
             const eff = parseFloat(document.getElementById('m-eff').value) || 0.85;
 
             const watts = unit === 'HP' ? power * 746 : power * 1000;
-            const volts = phase === 3 ? 400 : 230;
             const fla = phase === 3 ? watts / (Math.sqrt(3) * volts * pf * eff) : watts / (volts * pf * eff);
 
             const cb = getBreaker(fla * startMult);
             const olMin = (fla * 1.0).toFixed(1);
             const olMax = (fla * 1.15).toFixed(1);
             const cableMinAmp = fla * 1.25;
-            const cable = CABLE_DATA.find(c => c.amp70 >= cableMinAmp) || CABLE_DATA[CABLE_DATA.length - 1];
+
+            // Select THW (70°C) cable separating 3-phase (amp3) and 1-phase (amp1)
+            const cable = CABLE_DATA.find(c => getBaseAmpacity(c, phase, false) >= cableMinAmp) || CABLE_DATA[CABLE_DATA.length - 1];
+            const cableMaxAmp = getBaseAmpacity(cable, phase, false);
             const egc = getEGC(cb);
 
             document.getElementById('m-res-fla').innerText = fla.toFixed(2);
@@ -1144,6 +1187,7 @@
             document.getElementById('m-res-ol').innerText = `${olMin}–${olMax}`;
             document.getElementById('m-res-cable').innerText = cable.size;
             document.getElementById('m-res-cmin').innerText = cableMinAmp.toFixed(1);
+            document.getElementById('m-res-cmax').innerText = cableMaxAmp;
             document.getElementById('m-res-egc').innerText = egc;
 
             lastMotor = { fla, phase, cableSize: cable.size };
@@ -1155,23 +1199,22 @@
 `[Synapse Electric — สรุปคำนวณมอเตอร์ วสท. 2564]
 • มอเตอร์: ${power} ${unit} (${phase} เฟส ${volts}V) | ${startLabel}
 • กระแสโหลดเต็ม (FLA): ${fla.toFixed(2)} A
-• เบรกเกอร์แนะนำ: ${cb} AT
+• เบรกเกอร์แนะนำ (CB): ${cb} AT
 • โอเวอร์โหลดรีเลย์: ${olMin}–${olMax} A
-• สายไฟ THW (≥125%): ${cable.size} sq.mm
+• สายไฟ THW (≥125%): ${cable.size} sq.mm (พิกัดสาย ${cableMaxAmp} A)
 • สายดิน EGC (ตาราง 4-1): ${egc} sq.mm`;
         }
 
         function quickPassMotorToCable() {
             document.getElementById('cs-amp').value = (lastMotor.fla * 1.25).toFixed(1);
-            document.getElementById('cs-cont').checked = false;
-            document.getElementById('cs-phase').value = lastMotor.phase;
-            onCablePhaseChange();
+            document.getElementById('cs-system').value = lastMotor.phase === 3 ? '3_3' : '1_2';
+            calcCable();
             switchTab('tab-cable');
-            showToast('ส่งกระแส 125% FLA ไปยังแท็บสายไฟแล้ว');
+            showToast('ส่งกระแส 125% FLA ไปยังแท็บสายไฟและท่อแล้ว');
         }
 
         function quickPassMotorToVD() {
-            document.getElementById('vd-phase').value = lastMotor.phase;
+            document.getElementById('vd-phase').value = lastMotor.phase === 3 ? '3_400' : '1_230';
             document.getElementById('vd-amp').value = lastMotor.fla.toFixed(1);
             document.getElementById('vd-cable').value = lastMotor.cableSize;
             calcVD();
@@ -1180,7 +1223,7 @@
         }
 
         // =====================================================================
-        // TAB 2: BRANCH CIRCUIT (ALL-IN-ONE)
+        // TAB 2: ALL-IN-ONE BRANCH CIRCUIT
         // =====================================================================
         let lastBranch = {};
         function onBranchLoadChange() {
@@ -1188,23 +1231,21 @@
             const powerEl = document.getElementById('bc-power');
             const unitEl = document.getElementById('bc-unit');
             const phaseEl = document.getElementById('bc-phase');
-            const pfEl = document.getElementById('bc-pf');
 
             const presets = {
-                light:  { p: 1000,  u: 'W',   ph: '1', pf: 0.90 },
-                plug:   { p: 1800,  u: 'VA',  ph: '1', pf: 0.90 },
-                heater: { p: 4500,  u: 'W',   ph: '1', pf: 1.00 },
-                ac_non: { p: 18000, u: 'BTU', ph: '1', pf: 0.85 },
-                ac_inv: { p: 18000, u: 'BTU', ph: '1', pf: 0.90 },
-                ev:     { p: 7400,  u: 'W',   ph: '1', pf: 0.98 },
-                pump1:  { p: 1,     u: 'HP',  ph: '1', pf: 0.80 },
-                other:  { p: 2000,  u: 'W',   ph: '1', pf: 0.85 }
+                ac_inv: { p: 18000, u: 'BTU', ph: '1' },
+                ac_non: { p: 18000, u: 'BTU', ph: '1' },
+                heater: { p: 4500,  u: 'W',   ph: '1' },
+                pump1:  { p: 1,     u: 'HP',  ph: '1' },
+                plug:   { p: 10,    u: 'QTY', ph: '1' },
+                light:  { p: 1200,  u: 'W',   ph: '1' },
+                ev:     { p: 7400,  u: 'W',   ph: '1' },
+                other:  { p: 2500,  u: 'W',   ph: '1' }
             };
             const pre = presets[load] || presets.other;
             powerEl.value = pre.p;
             unitEl.value = pre.u;
             phaseEl.value = pre.ph;
-            pfEl.value = pre.pf;
             calcBranch();
         }
 
@@ -1214,39 +1255,47 @@
             const power = parseFloat(document.getElementById('bc-power').value) || 0;
             const unit = document.getElementById('bc-unit').value;
             const phase = parseInt(document.getElementById('bc-phase').value);
-            const pf = parseFloat(document.getElementById('bc-pf').value) || 0.85;
             const cType = document.getElementById('bc-cable').value;
             const rType = document.getElementById('bc-raceway').value;
 
             const volts = phase === 1 ? 230 : 400;
             let va = 0;
-            if (unit === 'W') va = power / pf;
-            else if (unit === 'VA') va = power;
-            else if (unit === 'HP') va = (power * 746) / (pf * 0.85);
-            else if (unit === 'BTU') {
-                // Approx EER: Inverter ~13 BTU/W, Non-Inverter ~10.5 BTU/W
+            let pf = 0.90;
+
+            if (unit === 'QTY') {
+                va = power * 180; // 180 VA per receptacle point
+            } else if (unit === 'VA') {
+                va = power;
+            } else if (unit === 'W') {
+                pf = (load === 'heater') ? 1.0 : (load === 'ev' ? 0.98 : 0.90);
+                va = power / pf;
+            } else if (unit === 'HP') {
+                pf = 0.80;
+                va = (power * 746) / (pf * 0.85);
+            } else if (unit === 'BTU') {
+                pf = (load === 'ac_inv') ? 0.90 : 0.85;
                 const eer = (load === 'ac_inv') ? 13.0 : 10.5;
                 va = (power / eer) / pf;
             }
 
             const fla = phase === 1 ? va / volts : va / (Math.sqrt(3) * volts);
 
-            // Safety factor
-            let sf = 1.25;
-            if (load === 'plug' || load === 'light' || load === 'other') sf = 1.00;
+            // Continuous load multiplier (125% for AC, Heater, EV, Pump; 100% for Plug/Light/Other)
+            const sf = (load === 'plug' || load === 'light' || load === 'other') ? 1.00 : 1.25;
             const designAmp = fla * sf;
 
             let minCB = (load === 'plug') ? 16 : 10;
             const cb = Math.max(minCB, getBreaker(designAmp));
 
-            // Cable ampacity (90°C for CV, 70°C for others)
-            const is90 = (cType === 'CV');
+            const isXLPE = (cType === 'CV');
             let minCableSize = (load === 'plug') ? 2.5 : 1.5;
-            const cable = CABLE_DATA.find(c => (is90 ? c.amp90 : c.amp70) >= cb && c.size >= minCableSize) || CABLE_DATA[CABLE_DATA.length - 1];
+            const cable = CABLE_DATA.find(c => getBaseAmpacity(c, phase, isXLPE) >= cb && c.size >= minCableSize) || CABLE_DATA[CABLE_DATA.length - 1];
+            const cableMaxAmp = getBaseAmpacity(cable, phase, isXLPE);
+
             const egc = getEGC(cb);
             const egcObj = CABLE_DATA.find(c => c.size >= egc) || CABLE_DATA[1];
 
-            // Wire count (1-ph: L, N, G = 3; 3-ph: L1, L2, L3, N, G = 5)
+            // Wire count in conduit: 1-phase = L, N, G (2 phase + 1 G); 3-phase = L1, L2, L3, N, G (4 phase + 1 G)
             const phaseWires = phase === 1 ? 2 : 4;
             const totalArea = (cable.area * phaseWires) + egcObj.area;
             const rw = getRaceway(rType, totalArea);
@@ -1256,6 +1305,7 @@
             document.getElementById('bc-res-cb').innerText = cb;
             document.getElementById('bc-res-ctype').innerText = cType;
             document.getElementById('bc-res-csize').innerText = cable.size;
+            document.getElementById('bc-res-cmax').innerText = cableMaxAmp;
             document.getElementById('bc-res-egc').innerText = egc;
             document.getElementById('bc-res-raceway').innerText = rw.label;
             document.getElementById('bc-res-fill').innerText = rw.fill;
@@ -1263,20 +1313,20 @@
             lastBranch = { fla, phase, cableSize: cable.size, pf };
 
             document.getElementById('bc-print-inputs').innerText =
-                `ข้อมูลนำเข้า: ${loadText} ${power} ${unit} | ${phase} เฟส ${volts}V | PF=${pf} | สาย ${cType} | ช่องเดินสาย ${rType}`;
+                `ข้อมูลนำเข้า: ${loadText} ${power} ${unit === 'QTY' ? 'จุด' : unit} | ${phase} เฟส ${volts}V | สาย ${cType} | ช่องเดินสาย ${rType}`;
 
             summaries.branch =
 `[Synapse Electric — สรุปวงจรย่อย วสท. 2564]
-• โหลด: ${loadText} ${power} ${unit} (${phase} เฟส ${volts}V)
+• โหลด: ${loadText} ${power} ${unit === 'QTY' ? 'จุด' : unit} (${phase} เฟส ${volts}V)
 • กระแสโหลด (FLA): ${fla.toFixed(2)} A (เผื่อ ${Math.round(sf * 100)}%)
 • เบรกเกอร์แนะนำ: ${cb} AT
-• สายไฟ ${cType} (L, N): ${cable.size} sq.mm
-• สายดิน (G): ${egc} sq.mm
+• สายไฟ ${cType} (L, N): ${cable.size} sq.mm (พิกัดสาย ${cableMaxAmp} A)
+• สายดิน EGC (ตาราง 4-1): ${egc} sq.mm
 • ช่องเดินสาย: ${rw.label} (${rw.fill})`;
         }
 
         function quickPassBranchToVD() {
-            document.getElementById('vd-phase').value = lastBranch.phase;
+            document.getElementById('vd-phase').value = lastBranch.phase === 3 ? '3_400' : '1_230';
             document.getElementById('vd-amp').value = lastBranch.fla.toFixed(1);
             document.getElementById('vd-cable').value = lastBranch.cableSize;
             document.getElementById('vd-pf').value = lastBranch.pf;
@@ -1289,67 +1339,64 @@
         // TAB 3: CABLE & RACEWAY SIZING
         // =====================================================================
         let lastCable = {};
-        function onCablePhaseChange() {
-            const ph = parseInt(document.getElementById('cs-phase').value);
-            document.getElementById('cs-wires').value = (ph === 1) ? 3 : 5;
-            calcCable();
-        }
-
         function calcCable() {
-            const rawAmp = parseFloat(document.getElementById('cs-amp').value) || 0;
-            const isCont = document.getElementById('cs-cont').checked;
-            const phase = parseInt(document.getElementById('cs-phase').value);
-            const cType = document.getElementById('cs-type').value;
+            const designAmp = parseFloat(document.getElementById('cs-amp').value) || 0;
             const group = parseInt(document.getElementById('cs-group').value);
+            const sys = document.getElementById('cs-system').value;
+            const insul = document.getElementById('cs-insul').value;
             const temp = parseInt(document.getElementById('cs-temp').value);
             const cg = parseFloat(document.getElementById('cs-cg').value);
             const rType = document.getElementById('cs-raceway').value;
-            const wires = parseInt(document.getElementById('cs-wires').value) || 3;
 
-            const designAmp = isCont ? rawAmp * 1.25 : rawAmp;
-            const is90 = (cType === 'CV');
-            const ca = is90 ? CA_90[temp] : CA_70[temp];
+            const isXLPE = (insul === 'XLPE');
+            const ca = isXLPE ? CA_XLPE[temp] : CA_PVC[temp];
             const gMult = GROUP_MULT[group] || 1.0;
 
-            // Corrected required ampacity Iz = I_design / (Ca * Cg)
-            const iz = designAmp / (ca * cg);
+            // Phase & wire count
+            const phase = sys.startsWith('3') ? 3 : 1;
+            const wireCount = (sys === '1_2') ? 3 : (sys === '3_3' ? 4 : 5); // includes EGC
 
-            // Find cable where (baseAmp * gMult) >= iz
-            const cable = CABLE_DATA.find(c => ((is90 ? c.amp90 : c.amp70) * gMult) >= iz) || CABLE_DATA[CABLE_DATA.length - 1];
-            const baseAmp = Math.round((is90 ? cable.amp90 : cable.amp70) * gMult);
+            // Required corrected ampacity It = Id / (Ca * Cg)
+            const it = designAmp / (ca * cg);
+
+            const cable = CABLE_DATA.find(c => (getBaseAmpacity(c, phase, isXLPE) * gMult) >= it) || CABLE_DATA[CABLE_DATA.length - 1];
+            const baseAmp = (getBaseAmpacity(cable, phase, isXLPE) * gMult).toFixed(1);
 
             const cb = getBreaker(designAmp);
             const egc = getEGC(cb);
-            const totalArea = cable.area * wires;
+            const egcObj = CABLE_DATA.find(c => c.size >= egc) || CABLE_DATA[1];
+
+            const totalArea = (cable.area * (wireCount - 1)) + egcObj.area;
             const rw = getRaceway(rType, totalArea);
 
-            document.getElementById('cs-res-iz').innerText = iz.toFixed(1);
+            document.getElementById('cs-res-it').innerText = it.toFixed(1);
             document.getElementById('cs-res-ca').innerText = ca.toFixed(2);
             document.getElementById('cs-res-cg').innerText = cg.toFixed(2);
             document.getElementById('cs-res-size').innerText = cable.size;
             document.getElementById('cs-res-base').innerText = baseAmp;
-            document.getElementById('cs-res-cb').innerText = cb;
             document.getElementById('cs-res-egc').innerText = egc;
+            document.getElementById('cs-res-cb').innerText = cb;
             document.getElementById('cs-res-raceway').innerText = rw.label;
             document.getElementById('cs-res-fill').innerText = rw.fill;
 
-            lastCable = { amp: rawAmp, phase, cableSize: cable.size };
+            lastCable = { amp: designAmp, phase, cableSize: cable.size };
 
             const groupText = document.getElementById('cs-group').options[document.getElementById('cs-group').selectedIndex].text;
+            const sysText = document.getElementById('cs-system').options[document.getElementById('cs-system').selectedIndex].text;
             document.getElementById('cs-print-inputs').innerText =
-                `ข้อมูลนำเข้า: กระแส ${rawAmp}A ${isCont ? '(เผื่อ 125%)' : ''} | ${phase} เฟส | สาย ${cType} | ${groupText} | Temp ${temp}°C (Ca=${ca}), Cg=${cg} | ${rType} (${wires} เส้น)`;
+                `ข้อมูลนำเข้า: กระแสออกแบบ ${designAmp} A | ${sysText} | ฉนวน ${insul} | ${groupText} | Temp ${temp}°C (Ca=${ca}), Cg=${cg} | ${rType}`;
 
             summaries.cable =
 `[Synapse Electric — สรุปขนาดสายไฟและท่อ วสท. 2564]
-• กระแสออกแบบ: ${designAmp.toFixed(1)} A | กระแสปรับแก้ (Iz): ${iz.toFixed(1)} A (Ca=${ca}, Cg=${cg})
-• ชนิดสาย: ${cType} | กลุ่มติดตั้งที่ ${group}
+• กระแสออกแบบ: ${designAmp} A | กระแสปรับแก้ (It): ${it.toFixed(1)} A (Ca=${ca}, Cg=${cg})
+• ระบบ: ${sysText} | ฉนวน ${insul} | กลุ่มติดตั้งที่ ${group}
 • ขนาดสายไฟแนะนำ: ${cable.size} sq.mm (พิกัดกลุ่ม ${baseAmp} A)
-• เบรกเกอร์แนะนำ: ${cb} AT | สายดิน EGC: ${egc} sq.mm
-• ช่องเดินสาย (${wires} เส้น): ${rw.label} (${rw.fill})`;
+• สายดิน EGC (ตาราง 4-1): ${egc} sq.mm
+• ช่องเดินสาย: ${rw.label} (${rw.fill})`;
         }
 
         function quickPassCableToVD() {
-            document.getElementById('vd-phase').value = lastCable.phase;
+            document.getElementById('vd-phase').value = lastCable.phase === 3 ? '3_400' : '1_230';
             document.getElementById('vd-amp').value = lastCable.amp;
             document.getElementById('vd-cable').value = lastCable.cableSize;
             calcVD();
@@ -1358,34 +1405,41 @@
         }
 
         // =====================================================================
-        // TAB 4: TRANSFORMER
+        // TAB 4: TRANSFORMER SIZING
         // =====================================================================
         let lastTrafo = {};
         function calcTrafo() {
             const kva = parseFloat(document.getElementById('tf-kva').value);
             const volt = parseFloat(document.getElementById('tf-volt').value);
+            const factor = parseFloat(document.getElementById('tf-factor').value);
+
             const fla = (kva * 1000) / (Math.sqrt(3) * volt);
-            const mdb = getBreaker(fla * 1.25);
+            const mdb = getBreaker(fla * factor);
             const frame = mdb >= 800 ? 'ACB (Air Circuit Breaker)' : 'MCCB (Molded Case)';
-            // GEC per EIT Table 4-1 / 4-2 (capped at 95 mm² for standard electrode)
             const gec = Math.min(95, getEGC(mdb));
+
+            let busInfo = '';
+            if (mdb <= 250) busInfo = 'สาย NYY / CV 1 ชุด หรือ Busbar';
+            else if (mdb <= 630) busInfo = 'สายเดินควบ 2–3 ชุด หรือ Copper Busbar';
+            else busInfo = 'Copper Busbar / Busduct';
 
             document.getElementById('tf-res-fla').innerText = fla.toFixed(1);
             document.getElementById('tf-res-mdb').innerText = mdb;
             document.getElementById('tf-res-frame').innerText = frame;
+            document.getElementById('tf-res-bus').innerText = busInfo;
             document.getElementById('tf-res-gec').innerText = gec;
 
             lastTrafo = { kva, fla, volt };
 
             document.getElementById('tf-print-inputs').innerText =
-                `ข้อมูลนำเข้า: หม้อแปลง ${kva} kVA | แรงดันด้านแรงต่ำ ${volt}V 3 เฟส`;
+                `ข้อมูลนำเข้า: หม้อแปลง ${kva} kVA | แรงดันด้านแรงต่ำ ${volt}V 3 เฟส | ตัวคูณ Main CB = ${factor}x`;
 
             summaries.trafo =
 `[Synapse Electric — สรุปหม้อแปลงและตู้ MDB วสท. 2564]
 • หม้อแปลง: ${kva} kVA (${volt}V 3 เฟส)
 • กระแสแรงต่ำเต็มพิกัด (FLA): ${fla.toFixed(1)} A
-• เมนเบรกเกอร์ MDB (125%): ${mdb} AT (${frame})
-• สายต่อหลักดิน (GEC): ${gec} sq.mm`;
+• Main CB ตู้ MDB (${factor}x): ${mdb} AT (${frame})
+• แนวทางสายเมน/บัสบาร์: ${busInfo} | สายต่อหลักดิน (GEC): ${gec} sq.mm`;
         }
 
         function quickPassTrafoToSC() {
@@ -1399,8 +1453,8 @@
 
         function quickPassTrafoToCable() {
             document.getElementById('cs-amp').value = lastTrafo.fla.toFixed(1);
-            document.getElementById('cs-phase').value = '3';
-            onCablePhaseChange();
+            document.getElementById('cs-system').value = '3_4';
+            calcCable();
             switchTab('tab-cable');
             showToast('ส่งกระแสหม้อแปลงไปยังแท็บสายไฟแล้ว');
         }
@@ -1410,9 +1464,12 @@
         // =====================================================================
         function calcPF() {
             const kw = parseFloat(document.getElementById('pf-kw').value) || 0;
-            let pf1 = parseFloat(document.getElementById('pf-old').value) || 0.75;
+            let pf1 = parseFloat(document.getElementById('pf-old').value) || 0.72;
             let pf2 = parseFloat(document.getElementById('pf-new').value) || 0.95;
-            const volt = parseFloat(document.getElementById('pf-volt').value) || 400;
+            const voltVal = document.getElementById('pf-volt').value;
+            const [voltStr, phaseStr] = voltVal.split('_');
+            const volt = parseFloat(voltStr);
+            const phase = parseInt(phaseStr);
 
             pf1 = Math.min(0.999, Math.max(0.1, pf1));
             pf2 = Math.min(1.0, Math.max(0.1, pf2));
@@ -1420,11 +1477,10 @@
             let kvar = kw * (Math.tan(Math.acos(pf1)) - Math.tan(Math.acos(pf2)));
             if (kvar < 0) kvar = 0;
 
-            const ic = (kvar * 1000) / (Math.sqrt(3) * volt);
+            const ic = phase === 3 ? (kvar * 1000) / (Math.sqrt(3) * volt) : (kvar * 1000) / volt;
             const cb = getBreaker(ic * 1.35);
-            const cable = CABLE_DATA.find(c => c.amp70 >= ic * 1.35) || CABLE_DATA[CABLE_DATA.length - 1];
+            const cable = CABLE_DATA.find(c => getBaseAmpacity(c, phase, false) >= ic * 1.35) || CABLE_DATA[CABLE_DATA.length - 1];
 
-            // Suggested Steps
             let stepText = '-';
             if (kvar === 0) stepText = 'ไม่ต้องติดตั้ง';
             else if (kvar <= 50) stepText = `${Math.ceil(kvar / 10)} × 10 kVAR`;
@@ -1438,29 +1494,32 @@
             document.getElementById('pf-res-step').innerText = stepText;
 
             document.getElementById('pf-print-inputs').innerText =
-                `ข้อมูลนำเข้า: โหลด ${kw} kW | PF เดิม ${pf1} → เป้าหมาย ${pf2} | แรงดัน ${volt}V 3 เฟส`;
+                `ข้อมูลนำเข้า: โหลด ${kw} kW | PF เดิม ${pf1} → เป้าหมาย ${pf2} | ระบบ ${volt}V (${phase} เฟส)`;
 
             summaries.pf =
 `[Synapse Electric — สรุปปรับปรุง Power Factor วสท. 2564]
-• โหลด: ${kw} kW | ปรับ PF จาก ${pf1} → ${pf2} (${volt}V)
+• โหลด: ${kw} kW | ปรับ PF จาก ${pf1} → ${pf2} (${volt}V ${phase} เฟส)
 • ขนาด Capacitor Bank: ${kvar.toFixed(1)} kVAR
 • กระแสคาปาซิเตอร์ (Ic): ${ic.toFixed(1)} A
-• เบรกเกอร์แนะนำ (135%): ${cb} AT
+• เบรกเกอร์แนะนำ (≥135%): ${cb} AT
 • สายไฟแนะนำ (≥135%): ${cable.size} sq.mm
 • การจัด Step แนะนำ: ${stepText}`;
         }
 
         // =====================================================================
-        // TAB 6: VOLTAGE DROP (R & X)
+        // TAB 6: VOLTAGE DROP
         // =====================================================================
         function calcVD() {
-            const phase = parseInt(document.getElementById('vd-phase').value);
+            const phaseVal = document.getElementById('vd-phase').value;
+            const [phaseStr, voltStr] = phaseVal.split('_');
+            const phase = parseInt(phaseStr);
+            const volts = parseInt(voltStr);
+
             const size = parseFloat(document.getElementById('vd-cable').value);
             const amp = parseFloat(document.getElementById('vd-amp').value) || 0;
             const dist = parseFloat(document.getElementById('vd-dist').value) || 0;
             const pf = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('vd-pf').value) || 0.85));
 
-            const volts = phase === 3 ? 400 : 230;
             const sinPhi = Math.sin(Math.acos(pf));
             const factor = phase === 3 ? Math.sqrt(3) : 2;
 
@@ -1483,13 +1542,12 @@
                 suggestBox.classList.add('hidden');
             } else {
                 if (vdPerc <= 5) {
-                    statusText = 'ยอมรับได้รวมสายป้อน (3–5%)';
+                    statusText = 'ยอมรับได้รวมสายป้อน (≤ 5%)';
                     badge.className = 'inline-block mt-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
                 } else {
                     statusText = 'ไม่ผ่านเกณฑ์ (> 5%)';
                     badge.className = 'inline-block mt-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700';
                 }
-                // Find minimum cable size achieving <= 3%
                 const rec = CABLE_DATA.find(c => {
                     const testVd = (factor * amp * dist * (c.r * pf + c.x * sinPhi)) / 1000;
                     return (testVd / volts) * 100 <= 3.0;
@@ -1510,7 +1568,7 @@
                 `ข้อมูลนำเข้า: ${phase} เฟส ${volts}V | สายทองแดง ${size} sq.mm | กระแส ${amp} A | ระยะทาง ${dist} ม. | PF=${pf}`;
 
             summaries.vd =
-`[Synapse Electric — สรุปแรงดันตก (R+X) วสท. 2564]
+`[Synapse Electric — สรุปแรงดันตก วสท. 2564]
 • ระบบ: ${phase} เฟส ${volts}V | สายทองแดง ${size} sq.mm
 • กระแส: ${amp} A | ระยะทาง: ${dist} ม. | PF: ${pf}
 • แรงดันตก: ${vd.toFixed(2)} V (${vdPerc.toFixed(2)}%)
@@ -1544,8 +1602,8 @@
 • พิกัดเบรกเกอร์ขั้นต่ำ (IC): ${recIC} kA`;
         }
 
-        // Initialize all 7 tabs immediately on page load
-        window.onload = function() {
+        // Initialize all 7 tabs on DOMContentLoaded
+        document.addEventListener('DOMContentLoaded', function() {
             calcMotor();
             calcBranch();
             calcCable();
@@ -1553,7 +1611,7 @@
             calcPF();
             calcVD();
             calcSC();
-        };
+        });
     </script>
 </body>
 </html>
