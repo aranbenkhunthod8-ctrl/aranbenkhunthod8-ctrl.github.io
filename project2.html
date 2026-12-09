@@ -28,7 +28,6 @@
             <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Python / Computer Vision</span>
             <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Photoelectric Sensor</span>
             <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Pneumatic Rejector</span>
-            
         </div>
         <!-- รูปภาพหน้าปกโปรเจกต์ -->
         <img src="images/cover2.jpg" alt="" class="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-md border border-gray-200">
@@ -69,52 +68,38 @@
             </p>
         </div>
 
-        <!-- แกลลอรี่รูปภาพเพิ่มเติม (แสดงเฉพาะรูปภาพไม่มีข้อความ) -->
+        <!-- แกลลอรี่รูปภาพเพิ่มเติม (4 รูป ไม่มีข้อความ) -->
         <div class="flex items-center justify-between border-b pb-2 mb-6">
             <h2 class="text-2xl font-bold text-gray-900">ภาพประกอบผลงานเพิ่มเติม</h2>
             <span class="text-xs text-gray-500"><i class="fas fa-search-plus mr-1"></i>คลิกที่รูปเพื่อขยายใหญ่</span>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-10">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
             <!-- รูปที่ 1 -->
             <div onclick="openLightbox('images/pic2-1.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
+                <div class="overflow-hidden h-60">
                     <img src="images/pic2-1.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
             </div>
 
             <!-- รูปที่ 2 -->
             <div onclick="openLightbox('images/pic2-2.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
+                <div class="overflow-hidden h-60">
                     <img src="images/pic2-2.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
             </div>
 
             <!-- รูปที่ 3 -->
             <div onclick="openLightbox('images/pic2-3.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
+                <div class="overflow-hidden h-60">
                     <img src="images/pic2-3.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
             </div>
 
             <!-- รูปที่ 4 -->
             <div onclick="openLightbox('images/pic2-4.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
+                <div class="overflow-hidden h-60">
                     <img src="images/pic2-4.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </div>
-            </div>
-
-            <!-- รูปที่ 5 -->
-            <div onclick="openLightbox('images/pic2-5.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
-                    <img src="images/pic2-5.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
-                </div>
-            </div>
-
-            <!-- รูปที่ 6 -->
-            <div onclick="openLightbox('images/pic2-6.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
-                <div class="overflow-hidden h-52">
-                    <img src="images/pic2-6.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
                 </div>
             </div>
         </div>
@@ -123,14 +108,14 @@
     <!-- หน้าต่างขยายรูปใหญ่เต็มจอ (Lightbox Modal) -->
     <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 p-4">
         <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full flex flex-col items-center">
-            <button onclick="closeLightbox()" class="self-end text-white hover:text-gray-300 text-3xl mb-2 leading-none">×</button>
+            <button onclick="closeLightbox()" class="self-end text-white hover:text-gray-300 text-3xl mb-2 leading-none">&times;</button>
             <img id="lightbox-img" src="" alt="" class="max-h-[85vh] w-auto rounded-lg shadow-2xl border border-gray-700">
         </div>
     </div>
 
     <!-- Footer -->
     <footer class="bg-white border-t mt-12 py-8 text-center text-gray-500">
-        <p>© 2026 Aran. All rights reserved.</p>
+        <p>&copy; 2026 Aran. All rights reserved.</p>
     </footer>
 
     <script>
