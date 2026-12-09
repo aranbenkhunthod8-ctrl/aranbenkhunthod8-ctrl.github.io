@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Vision AI Conveyor - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Prompt', sans-serif; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- ปุ่มกลับหน้าแรก -->
+    <div class="max-w-4xl mx-auto px-6 pt-10 pb-4">
+        <a href="index.html" class="text-gray-500 hover:text-blue-600 transition-colors inline-flex items-center font-medium">
+            <i class="fas fa-arrow-left mr-2"></i> กลับไปหน้าหลัก
+        </a>
+    </div>
+
+    <!-- ส่วนหัวโปรเจกต์ -->
+    <header class="max-w-4xl mx-auto px-6 py-6">
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Smart Vision AI Conveyor</h1>
+        <div class="flex flex-wrap gap-2 mb-6">
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Raspberry Pi 4</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Python / Computer Vision</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Photoelectric Sensor</span>
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 text-sm rounded-full">Pneumatic Rejector</span>
+            
+        </div>
+        <!-- รูปภาพหน้าปกโปรเจกต์ -->
+        <img src="images/cover2.jpg" alt="" class="w-full h-auto max-h-[400px] object-cover rounded-xl shadow-md border border-gray-200">
+    </header>
+
+    <!-- รายละเอียดและเนื้อหา -->
+    <main class="max-w-4xl mx-auto px-6 py-8">
+        <h2 class="text-2xl font-bold mb-4 text-gray-900">รายละเอียดโครงการ</h2>
+        <p class="text-gray-600 mb-6 leading-relaxed">
+            ระบบสายพานลำเลียงตรวจสอบคุณภาพชิ้นงานอัตโนมัติด้วยเทคโนโลยี <strong>Computer Vision และ AI</strong> ประมวลผลบนบอร์ด <strong>Raspberry Pi 4</strong> ร่วมกับโมดูลกล้องและเซ็นเซอร์ตรวจจับวัตถุ เพื่อคัดแยกชิ้นงานที่ไม่ได้มาตรฐานออกจากสายพานโดยอัตโนมัติ พร้อมแสดงผลภาพและสถิติการผลิตผ่าน <strong>Local Web Dashboard</strong> แบบเรียลไทม์
+        </p>
+
+        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">สถาปัตยกรรมและการทำงานของระบบ</h2>
+        <ul class="list-disc pl-6 text-gray-600 mb-8 leading-relaxed space-y-2">
+            <li><strong>Object Detection Trigger:</strong> ใช้ <strong>Photoelectric Sensor</strong> ตรวจจับตำแหน่งชิ้นงานบนสายพานเพื่อส่งสัญญาณสั่งถ่ายภาพอย่างแม่นยำ</li>
+            <li><strong>AI Vision Inspection:</strong> ประมวลผลภาพจาก <strong>Camera Module</strong> ด้วยภาษา <strong>Python</strong> เพื่อตรวจสอบความสมบูรณ์และจำแนกชิ้นงานดี (OK) กับชิ้นงานเสีย (NG)</li>
+            <li><strong>Automated Pneumatic Sorting:</strong> สั่งงานชุดกระบอกลม <strong>Pneumatic Rejector</strong> เพื่อดีดคัดแยกชิ้นงานที่ไม่ได้มาตรฐานออกจากสายพานโดยอัตโนมัติ</li>
+            <li><strong>Real-time Web Dashboard:</strong> หน้าเว็บแสดงผลภาพจากกล้อง สถานะการคัดแยก และสรุปยอดจำนวนชิ้นงานดี/เสียแบบเรียลไทม์ผ่านเครือข่าย Local Network</li>
+        </ul>
+
+        <!-- วิดีโอสาธิตการทำงาน (YouTube) -->
+        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">วิดีโอสาธิตการทำงาน</h2>
+        <div class="aspect-video w-full rounded-xl overflow-hidden shadow-md border border-gray-200 mb-10 bg-black">
+            <iframe class="w-full h-full" 
+                src="https://www.youtube.com/embed/ใส่รหัสวิดีโอที่นี่" 
+                title="Smart Vision AI Conveyor Demo" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <!-- จุดเด่นและการประยุกต์ใช้ในอุตสาหกรรม -->
+        <h2 class="text-2xl font-bold mb-4 mt-8 text-gray-900">จุดเด่นและการประยุกต์ใช้ในอุตสาหกรรม</h2>
+        <div class="bg-blue-50 p-5 rounded-xl border-l-4 border-blue-500 mb-10 shadow-sm">
+            <p class="text-blue-900 leading-relaxed font-medium">
+                ช่วยลดความผิดพลาดและความเหนื่อยล้าจากการตรวจสอบคุณภาพด้วยสายตามนุษย์ (Visual Inspection) สามารถทำงานต่อเนื่องได้ตลอด 24 ชั่วโมง และเก็บข้อมูลสถิติของเสียเพื่อนำไปวิเคราะห์ปรับปรุงกระบวนการผลิตได้ทันที
+            </p>
+        </div>
+
+        <!-- แกลลอรี่รูปภาพเพิ่มเติม (แสดงเฉพาะรูปภาพไม่มีข้อความ) -->
+        <div class="flex items-center justify-between border-b pb-2 mb-6">
+            <h2 class="text-2xl font-bold text-gray-900">ภาพประกอบผลงานเพิ่มเติม</h2>
+            <span class="text-xs text-gray-500"><i class="fas fa-search-plus mr-1"></i>คลิกที่รูปเพื่อขยายใหญ่</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 mb-10">
+            <!-- รูปที่ 1 -->
+            <div onclick="openLightbox('images/pic2-1.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-1.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+
+            <!-- รูปที่ 2 -->
+            <div onclick="openLightbox('images/pic2-2.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-2.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+
+            <!-- รูปที่ 3 -->
+            <div onclick="openLightbox('images/pic2-3.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-3.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+
+            <!-- รูปที่ 4 -->
+            <div onclick="openLightbox('images/pic2-4.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-4.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+
+            <!-- รูปที่ 5 -->
+            <div onclick="openLightbox('images/pic2-5.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-5.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+
+            <!-- รูปที่ 6 -->
+            <div onclick="openLightbox('images/pic2-6.jpg')" class="group cursor-pointer bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition">
+                <div class="overflow-hidden h-52">
+                    <img src="images/pic2-6.jpg" alt="" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- หน้าต่างขยายรูปใหญ่เต็มจอ (Lightbox Modal) -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 bg-black/85 hidden items-center justify-center z-50 p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-4xl w-full flex flex-col items-center">
+            <button onclick="closeLightbox()" class="self-end text-white hover:text-gray-300 text-3xl mb-2 leading-none">×</button>
+            <img id="lightbox-img" src="" alt="" class="max-h-[85vh] w-auto rounded-lg shadow-2xl border border-gray-700">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t mt-12 py-8 text-center text-gray-500">
+        <p>© 2026 Aran. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function openLightbox(src) {
+            const modal = document.getElementById('lightbox');
+            document.getElementById('lightbox-img').src = src;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeLightbox();
+        });
+    </script>
+
+</body>
+</html>
